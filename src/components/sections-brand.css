@@ -36,13 +36,7 @@ section.pad {
   background: var(--lb-y);
   height: 3px;
 }
-.sec-head h3 {
-  color: var(--lb-g2);
-}
-.sec-head h3 em,
-.contact h3 em {
-  color: var(--lb-g);
-}
+
 .sec-head h3 em .w,
 .contact h3 em .w {
   background: linear-gradient(transparent 74%, rgba(239, 204, 24, 0.5) 74%);
@@ -433,13 +427,13 @@ section.pad {
   grid-template-columns: 1.4fr 1fr 1fr 1fr;
   gap: 4vw;
   padding-bottom: 50px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  margin-bottom: 40px;
 }
 .lb-foot-brand img {
-  height: 56px;
+  height: 61px;
   width: auto;
   margin-bottom: 16px;
+  background-color: #fff;
+  border-radius: 10px;
 }
 .lb-footer small {
   display: block;
@@ -1354,4 +1348,28 @@ section.pad {
 .lbm-row,
 .lbm-chips button {
   opacity: 1;
+}
+
+/* footer wordmark + tagline (like the logo) */
+.lb-foot-mark {
+  margin-bottom: 34px;
+}
+.lb-footer .lb-foot-mark .big {
+  margin-bottom: 10px;
+  line-height: 0.9;
+}
+.lb-footer .big .lb-and {
+  color: #efcc18;
+}
+.lb-foot-tagline {
+  margin: 0;
+  font-size: clamp(14px, 2.1vw, 30px);
+  letter-spacing: 0.06em;
+  font-weight: 300;
+  color: #cfcfca;
+}
+@media (max-width: 600px) {
+  .lb-foot-tagline {
+    letter-spacing: 0.03em;
+  }
 }

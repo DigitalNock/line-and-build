@@ -19,11 +19,51 @@ import "./video-gallery.css";
    The entries below are PLACEHOLDERS: replace them with real projects.
    ===================================================================== */
 const VIDEOS = [
-  { title: "Luxury Living", subtitle: "A fully constructed home with stylish interiors", client: "", rating: 0, poster: frameUrl(366), youtube: "", src: "" },
-  { title: "Modern Facade", subtitle: "Contemporary elevation with brick and stone cladding", client: "", rating: 0, poster: frameUrl(206), youtube: "", src: "" },
-  { title: "Interior Walkthrough", subtitle: "Living, dining and kitchen finished end to end", client: "", rating: 0, poster: frameUrl(300), youtube: "", src: "" },
-  { title: "Structure to Shell", subtitle: "Slab, frame and masonry, done to schedule", client: "", rating: 0, poster: frameUrl(158), youtube: "", src: "" },
-  { title: "Groundwork", subtitle: "Excavation, footings and pillars on site", client: "", rating: 0, poster: frameUrl(42), youtube: "", src: "" },
+  {
+    title: "Luxury Living",
+    subtitle: "A fully constructed home with stylish interiors",
+    client: "",
+    rating: 0,
+    poster: frameUrl(160),
+    youtube: "",
+    src: "",
+  },
+  {
+    title: "Modern Facade",
+    subtitle: "Contemporary elevation with brick and stone cladding",
+    client: "",
+    rating: 0,
+    poster: frameUrl(206),
+    youtube: "",
+    src: "",
+  },
+  {
+    title: "Interior Walkthrough",
+    subtitle: "Living, dining and kitchen finished end to end",
+    client: "",
+    rating: 0,
+    poster: frameUrl(300),
+    youtube: "",
+    src: "",
+  },
+  {
+    title: "Structure to Shell",
+    subtitle: "Slab, frame and masonry, done to schedule",
+    client: "",
+    rating: 0,
+    poster: frameUrl(158),
+    youtube: "",
+    src: "",
+  },
+  {
+    title: "Groundwork",
+    subtitle: "Excavation, footings and pillars on site",
+    client: "",
+    rating: 0,
+    poster: frameUrl(42),
+    youtube: "",
+    src: "",
+  },
 ];
 
 const AUTOPLAY_MS = 5000; // set to 0 to turn autoplay off
@@ -35,7 +75,14 @@ const PlayIcon = () => (
 );
 const Arrow = ({ dir }) => (
   <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-    <path d={dir === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path
+      d={dir === "prev" ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
   </svg>
 );
 
@@ -43,8 +90,10 @@ const viewFor = (w) => (w <= 600 ? 1 : w <= 980 ? 2 : 3);
 
 export function VideoGallery() {
   const ref = useRef(null);
-  const [open, setOpen] = useState(null);       // index of the playing video
-  const [perView, setPerView] = useState(() => (typeof window === "undefined" ? 3 : viewFor(window.innerWidth)));
+  const [open, setOpen] = useState(null); // index of the playing video
+  const [perView, setPerView] = useState(() =>
+    typeof window === "undefined" ? 3 : viewFor(window.innerWidth),
+  );
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const drag = useRef({ x: 0, moved: false });
@@ -60,7 +109,9 @@ export function VideoGallery() {
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
-  useEffect(() => { if (index > pages - 1) setIndex(pages - 1); }, [pages, index]);
+  useEffect(() => {
+    if (index > pages - 1) setIndex(pages - 1);
+  }, [pages, index]);
 
   // autoplay (pauses on hover and while a video is open)
   useEffect(() => {
@@ -72,10 +123,27 @@ export function VideoGallery() {
   // entrance animation (stays visible if the trigger never fires)
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const opts = { immediateRender: false, clearProps: "transform,opacity,visibility" };
-      gsap.timeline({ scrollTrigger: { trigger: ref.current, start: "top 75%", once: true } })
-        .from(".lbv-head > *", { y: 30, autoAlpha: 0, stagger: 0.1, duration: 0.8, ease: "power3.out", ...opts })
-        .from(".lbv-viewport", { y: 60, autoAlpha: 0, duration: 0.9, ease: "power3.out", ...opts }, "-=.4");
+      const opts = {
+        immediateRender: false,
+        clearProps: "transform,opacity,visibility",
+      };
+      gsap
+        .timeline({
+          scrollTrigger: { trigger: ref.current, start: "top 75%", once: true },
+        })
+        .from(".lbv-head > *", {
+          y: 30,
+          autoAlpha: 0,
+          stagger: 0.1,
+          duration: 0.8,
+          ease: "power3.out",
+          ...opts,
+        })
+        .from(
+          ".lbv-viewport",
+          { y: 60, autoAlpha: 0, duration: 0.9, ease: "power3.out", ...opts },
+          "-=.4",
+        );
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -93,10 +161,15 @@ export function VideoGallery() {
   }, [open]);
 
   // swipe / drag
-  const onDown = (e) => { drag.current = { x: e.clientX, moved: false }; };
+  const onDown = (e) => {
+    drag.current = { x: e.clientX, moved: false };
+  };
   const onUp = (e) => {
     const dx = e.clientX - drag.current.x;
-    if (Math.abs(dx) > 50) { drag.current.moved = true; dx < 0 ? next() : prev(); }
+    if (Math.abs(dx) > 50) {
+      drag.current.moved = true;
+      dx < 0 ? next() : prev();
+    }
   };
   const play = (i) => {
     if (drag.current.moved) return; // was a swipe, not a click
@@ -109,15 +182,25 @@ export function VideoGallery() {
   return (
     <section id="videos" className="lbv" ref={ref}>
       {/* scaffold lines taken from the logo */}
-      <svg className="lbv-scaffold" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <svg
+        className="lbv-scaffold"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
         <path d="M0 250 L400 250 M0 270 L400 270 M60 300 L60 40 M150 300 L150 0 M175 300 L175 0 M0 140 L260 0 M0 175 L300 0" />
       </svg>
 
       <div className="lbv-wrap">
         <header className="lbv-head">
           <span className="lbv-eyebrow">Video gallery</span>
-          <h2 className="lbv-title">Glimpse of <span>Our Works</span></h2>
-          <p className="lbv-sub">Video gallery of our projects, from the first dig to the finishing touches.</p>
+          <h2 className="lbv-title">
+            Glimpse of <span>Our Works</span>
+          </h2>
+          <p className="lbv-sub">
+            Video gallery of our projects, from the first dig to the finishing
+            touches.
+          </p>
         </header>
 
         <div
@@ -129,31 +212,55 @@ export function VideoGallery() {
         >
           <div
             className="lbv-track"
-            style={{ "--pv": perView, transform: `translateX(calc(${-index} * (100% + var(--gap)) / ${perView}))` }}
+            style={{
+              "--pv": perView,
+              transform: `translateX(calc(${-index} * (100% + var(--gap)) / ${perView}))`,
+            }}
           >
             {VIDEOS.map((item, i) => {
               const playable = !!(item.youtube || item.src);
               return (
-                <article className="lbv-card" key={i} aria-hidden={i < index || i >= index + perView}>
+                <article
+                  className="lbv-card"
+                  key={i}
+                  aria-hidden={i < index || i >= index + perView}
+                >
                   <button
                     className={`lbv-thumb${playable ? "" : " no-video"}`}
                     onClick={() => play(i)}
                     aria-label={`Play video: ${item.title}`}
                   >
-                    <img src={item.poster} alt={item.title} loading="lazy" draggable="false" />
-                    <span className="lbv-play"><PlayIcon /></span>
+                    <img
+                      src={item.poster}
+                      alt={item.title}
+                      loading="lazy"
+                      draggable="false"
+                    />
+                    <span className="lbv-play">
+                      <PlayIcon />
+                    </span>
 
                     {/* hover overlay */}
                     <span className="lbv-info">
                       <strong className="lbv-info-title">{item.title}</strong>
-                      {item.subtitle && <span className="lbv-info-sub">{item.subtitle}</span>}
-                      {item.client && <span className="lbv-info-client">{item.client}</span>}
+                      {item.subtitle && (
+                        <span className="lbv-info-sub">{item.subtitle}</span>
+                      )}
+                      {item.client && (
+                        <span className="lbv-info-client">{item.client}</span>
+                      )}
                       {item.rating > 0 && (
-                        <span className="lbv-stars" aria-label={`${item.rating} out of 5 stars`}>
-                          {"★".repeat(item.rating)}<i>{"★".repeat(5 - item.rating)}</i>
+                        <span
+                          className="lbv-stars"
+                          aria-label={`${item.rating} out of 5 stars`}
+                        >
+                          {"★".repeat(item.rating)}
+                          <i>{"★".repeat(5 - item.rating)}</i>
                         </span>
                       )}
-                      {!playable && <span className="lbv-soon">Video coming soon</span>}
+                      {!playable && (
+                        <span className="lbv-soon">Video coming soon</span>
+                      )}
                     </span>
                   </button>
                 </article>
@@ -164,22 +271,49 @@ export function VideoGallery() {
 
         {pages > 1 && (
           <div className="lbv-nav">
-            <button className="lbv-arrow" onClick={prev} aria-label="Previous videos"><Arrow dir="prev" /></button>
+            <button
+              className="lbv-arrow"
+              onClick={prev}
+              aria-label="Previous videos"
+            >
+              <Arrow dir="prev" />
+            </button>
             <div className="lbv-dots">
               {Array.from({ length: pages }, (_, i) => (
-                <button key={i} className={i === index ? "on" : ""} onClick={() => go(i)} aria-label={`Go to slide ${i + 1}`} />
+                <button
+                  key={i}
+                  className={i === index ? "on" : ""}
+                  onClick={() => go(i)}
+                  aria-label={`Go to slide ${i + 1}`}
+                />
               ))}
             </div>
-            <button className="lbv-arrow" onClick={next} aria-label="Next videos"><Arrow dir="next" /></button>
+            <button
+              className="lbv-arrow"
+              onClick={next}
+              aria-label="Next videos"
+            >
+              <Arrow dir="next" />
+            </button>
           </div>
         )}
       </div>
 
       {/* player popup */}
       {v && (
-        <div className="lbv-modal" onClick={() => setOpen(null)} data-lenis-prevent>
+        <div
+          className="lbv-modal"
+          onClick={() => setOpen(null)}
+          data-lenis-prevent
+        >
           <div className="lbv-player" onClick={(e) => e.stopPropagation()}>
-            <button className="lbv-close" onClick={() => setOpen(null)} aria-label="Close video">×</button>
+            <button
+              className="lbv-close"
+              onClick={() => setOpen(null)}
+              aria-label="Close video"
+            >
+              ×
+            </button>
             {v.youtube ? (
               <iframe
                 src={`https://www.youtube.com/embed/${v.youtube}?autoplay=1&rel=0`}
@@ -188,7 +322,13 @@ export function VideoGallery() {
                 allowFullScreen
               />
             ) : (
-              <video src={v.src} poster={v.poster} controls autoPlay playsInline />
+              <video
+                src={v.src}
+                poster={v.poster}
+                controls
+                autoPlay
+                playsInline
+              />
             )}
           </div>
         </div>

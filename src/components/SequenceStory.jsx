@@ -2,9 +2,12 @@ import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { Words } from "./Words.jsx";
 import { createGLRenderer, createCanvasRenderer } from "./sequenceRenderer.js";
-
 /* ===================== sequence config ===================== */
-export const FRAME_COUNT = 380; // frames 0000.webp … 0379.webp in public/sequence/desktop (and mobile)
+// how frames fill the screen: "cover" = full-bleed (may crop edges), "contain" = whole frame visible
+const FIT_DESKTOP = "cover";
+const FIT_MOBILE = "cover";
+
+export const FRAME_COUNT = 344; // new film: 344 frames → sequence/desktop|mobile/0000–0343.webp
 // window.__SEQ_BASE lets a single-folder preview override the path (unused in the real project)
 export const frameUrl = (i, set = "desktop") =>
   (typeof window !== "undefined" && window.__SEQ_BASE
@@ -13,90 +16,91 @@ export const frameUrl = (i, set = "desktop") =>
   String(i).padStart(4, "0") +
   ".webp";
 const LAST = FRAME_COUNT - 1;
-// "contain" = always show the COMPLETE frame (soft blurred fill on the spare edges)
-// "cover"   = fill the whole screen edge to edge (crops the frame to fit the screen shape)
-const FIT_DESKTOP = "cover";
-const FIT_MOBILE = "cover"; // on portrait phones "contain" shows a smaller band; switch to "cover" to fill the screen
 const P0 = 0.03,
   P1 = 0.93; // hold on frame 0 before / last frame after
 const f2p = (f) => P0 + (f / LAST) * (P1 - P0);
 const p2f = (p) => Math.min(LAST, Math.max(0, ((p - P0) / (P1 - P0)) * LAST));
 
+/* scenes in the new film:
+   0 sketch · 7 client meeting · 30 ground & columns · 43 slab & frame · 56 brickwork & plaster · 128 painting
+   159 living room · 182 bedroom · 208 kitchen · 232 bathroom · 251 finished building (day) · ~305 façade at night */
 export const STAGES = [
-  { n: "Groundwork", f: 0 },
-  { n: "Pillars", f: 40 },
-  { n: "Slab & Frame", f: 96 },
-  { n: "Structure", f: 159 },
-  { n: "Façade", f: 208 },
-  { n: "Interiors", f: 266 },
+  { n: "Consultation", f: 0 },
+  { n: "Ground Work", f: 30 },
+  { n: "Slab & Frame", f: 43 },
+  { n: "Structure", f: 56 },
+  { n: "Finishes", f: 128 },
+  { n: "Interiors", f: 159 },
+  { n: "Façade", f: 251 },
 ];
 const PANELS = [
   { hero: true, f: [0, 10] },
   {
-    f: [10, 40],
-    eyebrow: "01 — Groundwork",
-    a: "Every landmark begins",
-    b: "on open ground.",
-    body: "Survey, soil investigation and precise setting-out. Footings are cast and starter bars rise from the earth, exactly where the drawings say.",
-    chips: ["Soil investigation", "Isolated footings", "Vastu-aligned layout"],
+    f: [10, 30],
+    eyebrow: "01 — Consultation",
+    a: "Every project begins",
+    b: "with a conversation.",
+    body: "We sit with you to understand the brief, the site and the budget, then turn it into plans, elevations and 3D views.",
   },
   {
-    f: [40, 96],
-    eyebrow: "02 — Pillars",
-    a: "Columns that will carry",
-    b: "generations.",
-    body: "High-grade TMT steel, design-mix concrete and cube-tested pours. Every pillar is checked for plumb before the next lift.",
-    chips: ["Fe 550D TMT steel", "M30–M40 concrete", "Plumb-checked"],
+    f: [30, 43],
+    eyebrow: "02 — Ground Work",
+    a: "It starts",
+    b: "with the ground.",
+    body: "Site development, setting-out and foundations, prepared to carry the building for generations.",
   },
   {
-    f: [96, 159],
+    f: [43, 56],
     eyebrow: "03 — Slab & Frame",
-    a: "Strength you can",
-    b: "stand beneath.",
-    body: "Beams and slabs are poured monolithically over engineered shuttering, curing under watch before the frame climbs higher.",
-    chips: ["Monolithic slabs", "Engineered shuttering", "Controlled curing"],
+    a: "The frame rises,",
+    b: "floor by floor.",
+    body: "Columns, beams and slabs go up on site, supervised by our own team at every stage.",
+  },
+  {
+    f: [56, 128],
+    eyebrow: "04 — Structure",
+    a: "Walls that give",
+    b: "shape to space.",
+    body: "Brickwork, openings and plastering turn the frame into rooms, ready for services and finishes.",
+  },
+  {
+    f: [128, 159],
+    eyebrow: "05 — Finishes",
+    a: "Finishing touches,",
+    b: "coat by coat.",
+    body: "Surfaces are prepared and painted with care, so every wall is smooth, even and ready to live with.",
   },
   {
     f: [159, 208],
-    eyebrow: "04 — Structure",
-    a: "Floor by floor,",
-    b: "rising true.",
-    body: "The RCC frame climbs storey after storey on a disciplined pour cycle, designed for the seismic zone and inspected daily.",
-    chips: ["Seismic-zone design", "Daily site QA", "Weekly reports"],
-  },
-  {
-    f: [208, 266],
-    eyebrow: "05 — Façade",
-    a: "Glass, light and",
-    b: "bold cladding.",
-    body: "Aluminium-framed glazing and ACP cladding panels give the building its identity: weatherproof, low-maintenance and built to stay sharp.",
-    chips: ["Aluminium glazing", "ACP cladding", "Weather sealed"],
-  },
-  {
-    f: [266, 304],
     right: true,
     eyebrow: "06 — Interiors",
-    a: "Living spaces,",
-    b: "finished to perfection.",
-    body: "Italian-marble flooring, fluted wood panelling, cove lighting and bespoke TV units, all designed in-house and executed by our own craftsmen.",
-    chips: ["Italian marble", "Cove lighting", "Bespoke joinery"],
+    a: "Spaces designed around",
+    b: "the way you live.",
+    body: "Living rooms and bedrooms planned, detailed and executed in-house, so the finished space matches the design.",
   },
   {
-    f: [304, LAST],
+    f: [208, 251],
+    right: true,
+    eyebrow: "06 — Interiors",
+    a: "Kitchens and baths,",
+    b: "made for everyday life.",
+    body: "Modular kitchens, wardrobes and bathrooms, with materials and storage chosen around how you use them.",
+  },
+  {
+    f: [251, LAST],
     end: true,
     cta: true,
-    right: true,
-    eyebrow: "06 — Interiors",
-    a: "Kitchens made",
-    b: "for real life.",
-    body: "Modular kitchens with quartz countertops, soft-close storage and task lighting, planned around how you cook and live.",
-    chips: ["Modular kitchen", "Quartz counters", "Soft-close storage"],
+    eyebrow: "07 — Façade",
+    a: "From foundation",
+    b: "to finishing touches.",
+    body: "The finished façade, by day and by night: architecture, construction and interiors delivered as one building.",
   },
 ];
-// moments where the camera crosses into a new space → subtle exposure flash
-const FLASHES = [159, 266, 369];
-// warm light-leak strength per frame (outdoor golden hour vs indoor)
-const leakAt = (f) => (f < 208 ? 0.55 : f < 266 ? 0.42 : f < 368 ? 0.14 : 0.5);
+// scene cuts in the film → subtle exposure flash hides each cut
+const FLASHES = [7, 30, 56, 128, 159, 182, 208, 232, 251];
+// warm light-leak strength per frame (outdoor scenes warmer, finished interiors subtle)
+const leakAt = (f) =>
+  f < 30 ? 0.25 : f < 56 ? 0.55 : f < 159 ? 0.3 : f < 251 ? 0.14 : 0.5;
 
 /* ===================== frame loader ===================== */
 function createLoader(set, onProgress) {
@@ -339,7 +343,7 @@ export function SequenceStory({ onProgress, onReady, mobile }) {
       ).to(
         bars.current,
         { "--bar": "0vh", duration: 0.04, ease: "none" },
-        f2p(364),
+        f2p(251), // bars open fully when the finished building appears
       );
       PANELS.forEach((pn, i) => {
         const el = panels[i];
@@ -511,7 +515,9 @@ export function SequenceStory({ onProgress, onReady, mobile }) {
         </div>
         <div className="meta">
           <div>
-            Chapter <b ref={stNum}>01</b> / 06 — <b ref={stName}>Groundwork</b>
+            Chapter <b ref={stNum}>01</b> /{" "}
+            {String(STAGES.length).padStart(2, "0")} —{" "}
+            <b ref={stName}>{STAGES[0].n}</b>
           </div>
           <div className="track">
             <i ref={trk} />

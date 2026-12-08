@@ -13,7 +13,7 @@
   color: var(--lab-g2);
 }
 .lab-pin {
-  height: 100vh;
+  height: 107vh;
   padding: 84px 3.2vw 2.4vh;
   display: flex;
 }
@@ -357,7 +357,7 @@
 /* title block */
 .lab-tb {
   position: relative;
-  margin-top: 10px;
+  margin-top: 40px;
   border: 2px solid var(--lab-g);
   background: #fbfbf9;
   font-size: 12.5px;

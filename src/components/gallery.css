@@ -1,9 +1,10 @@
-/* ===== GALLERY — Line And Build (grey + minimal yellow) ===== */
+/* ===== OUR WORK — horizontal gallery in two chapters (grey + minimal yellow) ===== */
 .lbg {
   --lbg-y: #efcc18;
   --lbg-bg: #3f3f3d;
   --lbg-text: #f3f2ee;
   --lbg-muted: #b9b9b4;
+  --lbg-h: min(46vh, 520px); /* height of every photo */
   position: relative;
   overflow: hidden;
   background: var(--lbg-bg);
@@ -18,11 +19,11 @@
 /* heading */
 .lbg-head {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 14px 6vw;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 12px 5vw;
   align-items: end;
   padding: 0 6vw;
-  margin-bottom: 3.5vh;
+  margin-bottom: 3vh;
 }
 .lbg-eyebrow {
   grid-column: 1/-1;
@@ -45,7 +46,7 @@
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(34px, 3.8vw, 58px);
+  font-size: clamp(25px, 2.8vw, 33px);
   line-height: 1;
   color: var(--lbg-text);
 }
@@ -56,30 +57,38 @@
 .lbg-head h3 em .w {
   background: linear-gradient(transparent 74%, rgba(239, 204, 24, 0.45) 74%);
 }
-.lbg-head p {
+.lbg-intro p {
   margin: 0;
-  max-width: 520px;
-  font-size: 15px;
+  font-size: 13.5px;
   line-height: 1.6;
   color: var(--lbg-muted);
+  max-width: 620px;
+}
+.lbg-intro .lbg-lead {
+  font-size: 15.5px;
+  color: var(--lbg-text);
+  font-weight: 500;
+  margin-bottom: 8px;
 }
 
-/* horizontal track */
+/* horizontal track — every card keeps its image's own shape */
 .lbg-track {
+  position: relative;
   display: flex;
-  gap: 28px;
+  gap: 24px;
   padding: 0 6vw;
   width: max-content;
   align-items: flex-start;
 }
 .lbg-card {
+  margin: 0;
   flex-shrink: 0;
-  width: calc(min(50vh, 560px) * 1.6);
+  width: calc(var(--lbg-h) * var(--ar));
 }
 .lbg-frame {
   position: relative;
   overflow: hidden;
-  height: min(50vh, 560px);
+  height: var(--lbg-h);
   background: #2c2c2a;
 }
 .lbg-img {
@@ -89,53 +98,244 @@
   background-position: center;
   transform: scale(1.1);
   will-change: transform;
+  transition: filter 0.4s;
 }
 .lbg-card:hover .lbg-img {
   filter: brightness(1.06);
 }
 
-/* caption */
-.lbg-cap {
+/* tags on the photos */
+.lbg-kind {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 2;
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 6px 10px;
+  background: rgba(30, 30, 28, 0.72);
+  color: #f3f2ee;
+  backdrop-filter: blur(6px);
+}
+.lbg-kind.done {
+  background: var(--lbg-y);
+  color: #3f3f3d;
+}
+.lbg-kind.site {
+  background: rgba(30, 30, 28, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(239, 204, 24, 0.85);
+  color: #fff;
+}
+
+/* chapter divider card */
+.lbg-chapter {
+  flex-shrink: 0;
+  width: clamp(210px, 19vw, 290px);
+  height: var(--lbg-h);
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-top: 12px;
-  padding-top: 12px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 22px 22px 22px 24px;
+  border-left: 3px solid var(--lbg-y);
+  background: linear-gradient(160deg, #4a4a47, #353533);
+}
+.lbg-chapter-no {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(56px, 6vw, 92px);
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.14);
+  margin-bottom: auto;
+}
+.lbg-chapter h5 {
+  margin: 0 0 10px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 2.4vw, 38px);
+  line-height: 1;
+  color: var(--lbg-text);
+}
+.lbg-chapter p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--lbg-muted);
+}
+.lbg-chapter small {
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--lbg-y);
+}
+
+/* caption: number + type, then the title (wraps to 2 lines on narrow photos) */
+.lbg-cap {
+  margin-top: 10px;
+  padding-top: 9px;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.lbg-cap span {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--lbg-y);
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+.lbg-cap span em {
+  font-style: normal;
+  color: var(--lbg-muted);
+  margin-right: 10px;
+  letter-spacing: 0.14em;
 }
 .lbg-cap h6 {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 400;
-  font-size: 24px;
+  font-size: 18px;
+  line-height: 1.15;
   color: var(--lbg-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
-.lbg-cap span {
+
+/* bottom bar: chapter switch + progress */
+.lbg-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 2.2vh 6vw 0;
+}
+.lbg-tabs {
+  display: flex;
+  gap: 6px;
+}
+.lbg-tabs button {
+  font: inherit;
   font-size: 10.5px;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   font-weight: 600;
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--lbg-muted);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  transition:
+    background 0.3s,
+    color 0.3s,
+    border-color 0.3s;
+}
+.lbg-tabs button:hover {
+  color: var(--lbg-text);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.lbg-tabs button.on {
+  background: var(--lbg-y);
+  border-color: var(--lbg-y);
+  color: #3f3f3d;
+}
+.lbg-count {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--lbg-muted);
+}
+.lbg-count b {
+  color: var(--lbg-text);
+  font-weight: 600;
+}
+.lbg-count em {
+  font-style: normal;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 0.24em;
   color: var(--lbg-y);
-  white-space: nowrap;
+  min-width: 110px;
+}
+.lbg-progress-bar {
+  flex: 0 0 min(240px, 30vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  position: relative;
+}
+.lbg-progress-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--lbg-y);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* short screens */
+@media (min-width: 981px) and (max-height: 760px) {
+  .lbg {
+    --lbg-h: min(37vh, 420px);
+    padding-top: 60px;
+  }
+  .lbg-head {
+    margin-bottom: 2vh;
+  }
+  .lbg-head h3 {
+    font-size: clamp(30px, 3.2vw, 46px);
+  }
+  .lbg-intro p {
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .lbg-intro .lbg-lead {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+  .lbg-progress {
+    padding-top: 1.6vh;
+  }
 }
 
 /* mobile */
 @media (max-width: 980px) {
   .lbg {
+    --lbg-h: min(38vh, 340px);
     padding-top: 64px;
   }
   .lbg-head {
     grid-template-columns: 1fr;
   }
-  .lbg-card {
-    width: 82vw;
+  .lbg-intro p:not(.lbg-lead) {
+    display: none;
   }
-  .lbg-frame {
-    height: auto;
-    aspect-ratio: 16/10;
+  .lbg-track {
+    gap: 16px;
+  }
+  .lbg-chapter {
+    width: 200px;
+    padding: 16px;
   }
   .lbg-cap h6 {
-    font-size: 20px;
+    font-size: 16px;
   }
+  .lbg {
+    --lbg-h: min(36vh, 320px);
+  }
+  .lbg-progress {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .lbg-count em {
+    display: none;
+  }
+}
+.lbg-track {
+  will-change: transform;
+  backface-visibility: hidden;
 }

@@ -6,6 +6,7 @@ import { frameUrl } from "./SequenceStory.jsx";
 import "./sections-brand.css";
 import "./gallery.css";
 import "./contact.css";
+import "./whatwebuild.css";
 import { openConsult } from "./ConsultModal.jsx";
 
 /* =====================================================================
@@ -15,7 +16,7 @@ export const COMPANY = {
   name: "Line And Build",
   tagline: "From Foundation to Finishing Touches",
   logo: "brand/logo.png", // dark logo for light backgrounds
-  logoLight: "brand/logo-light.png", // light logo for dark backgrounds
+  logoLight: "brand/logo.png", // light logo for dark backgrounds
   architects: [
     { name: "Ar. Mohammed Inayath", phone: "+91 74119 31018" },
     { name: "Ar. Sunil Kumar Rathor", phone: "+91 74111 83117" },
@@ -74,31 +75,370 @@ export const SERVICES = [
   },
 ];
 /* gallery images live in public/gallery/ (file name = title + .png) */
-const STILLS = [
+const WORK_CHAPTERS = [
   {
-    img: "the-finished-building.png",
-    title: "The finished building",
-    tag: "Exterior",
+    key: "construction",
+    no: "01",
+    name: "Construction",
+    note: "From the first columns to the finished façade: our sites at work.",
   },
   {
-    img: "the-frame-tops-out.png",
-    title: "The frame tops out",
-    tag: "Structure",
-  },
-  {
-    img: "glass-cladding.png",
-    title: "Glass & ACP cladding",
-    tag: "Façade",
-  },
-  { img: "living-room.png", title: "Living room", tag: "Interior" },
-  { img: "modular-kitchen.png", title: "Modular kitchen", tag: "Interior" },
-  {
-    img: "pillars-at-golden-hour.png",
-    title: "Pillars at golden hour",
-    tag: "Construction",
+    key: "interiors",
+    no: "02",
+    name: "Interiors",
+    note: "Spaces as we designed them, and as they were delivered.",
   },
 ];
-const galleryUrl = (name) => `gallery/${encodeURIComponent(name)}`;
+
+const WORKS = [
+  /* ---- CONSTRUCTION ---- */
+  {
+    img: "work-01.webp",
+    w: 510,
+    h: 569,
+    chapter: "construction",
+    title: "Sculpted concrete villa",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-02.webp",
+    w: 495,
+    h: 555,
+    chapter: "construction",
+    title: "Villa with circular cut-outs",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-03.webp",
+    w: 416,
+    h: 555,
+    chapter: "construction",
+    title: "Wood-clad façade",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-04.webp",
+    w: 825,
+    h: 1100,
+    chapter: "construction",
+    title: "Exposed concrete shell",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-05.webp",
+    w: 825,
+    h: 1100,
+    chapter: "construction",
+    title: "Textured façade",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-06.webp",
+    w: 619,
+    h: 1100,
+    chapter: "construction",
+    title: "Mixed-use building",
+    type: "Commercial",
+    kind: "On Site",
+  },
+  {
+    img: "work-07.webp",
+    w: 533,
+    h: 569,
+    chapter: "construction",
+    title: "Porthole-window residence",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-08.webp",
+    w: 619,
+    h: 1100,
+    chapter: "construction",
+    title: "Villa in RCC frame",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-09.webp",
+    w: 1280,
+    h: 960,
+    chapter: "construction",
+    title: "Steel stair & terrace",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-10.webp",
+    w: 1280,
+    h: 591,
+    chapter: "construction",
+    title: "Steel-roof commercial hall",
+    type: "Commercial",
+    kind: "On Site",
+  },
+  {
+    img: "work-11.webp",
+    w: 1280,
+    h: 591,
+    chapter: "construction",
+    title: "Blockwork & columns",
+    type: "Commercial",
+    kind: "On Site",
+  },
+  {
+    img: "work-12.webp",
+    w: 319,
+    h: 568,
+    chapter: "construction",
+    title: "Façade under scaffolding",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-13.webp",
+    w: 1280,
+    h: 591,
+    chapter: "construction",
+    title: "Columns & steel deck",
+    type: "Commercial",
+    kind: "On Site",
+  },
+  {
+    img: "work-14.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "construction",
+    title: "Finished entrance façade",
+    type: "Residential",
+    kind: "Completed",
+  },
+  /* ---- INTERIORS ---- */
+  {
+    img: "work-15.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Dining room",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-16.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "interiors",
+    title: "Dining room",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-17.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Master bedroom",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-18.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Master bedroom",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-19.webp",
+    w: 733,
+    h: 1100,
+    chapter: "interiors",
+    title: "Master bedroom",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-20.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "interiors",
+    title: "Study & media wall",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-21.webp",
+    w: 733,
+    h: 1100,
+    chapter: "interiors",
+    title: "Media wall",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-22.webp",
+    w: 825,
+    h: 1100,
+    chapter: "interiors",
+    title: "Wardrobe & study",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-23.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Bedroom with botanical mural",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-24.webp",
+    w: 831,
+    h: 1100,
+    chapter: "interiors",
+    title: "Kids' storage nook",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-25.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Heritage bedroom",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-26.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Heritage bedroom",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-27.webp",
+    w: 1956,
+    h: 1100,
+    chapter: "interiors",
+    title: "Study corner",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-28.webp",
+    w: 831,
+    h: 1100,
+    chapter: "interiors",
+    title: "Double-height staircase",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-29.webp",
+    w: 607,
+    h: 1079,
+    chapter: "interiors",
+    title: "Mandala feature wall",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-30.webp",
+    w: 831,
+    h: 1100,
+    chapter: "interiors",
+    title: "Balcony with peacock mural",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-31.webp",
+    w: 831,
+    h: 1100,
+    chapter: "interiors",
+    title: "Garden balcony",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-32.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "interiors",
+    title: "Powder vanity",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-33.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "interiors",
+    title: "Kitchen hob & quartz",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-34.webp",
+    w: 617,
+    h: 1100,
+    chapter: "interiors",
+    title: "Dining chandelier",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-35.webp",
+    w: 1496,
+    h: 1051,
+    chapter: "interiors",
+    title: "Formal living",
+    type: "Residential",
+    kind: "3D Design",
+  },
+  {
+    img: "work-36.webp",
+    w: 1280,
+    h: 960,
+    chapter: "interiors",
+    title: "Living hall fit-out",
+    type: "Residential",
+    kind: "On Site",
+  },
+  {
+    img: "work-37.webp",
+    w: 825,
+    h: 1100,
+    chapter: "interiors",
+    title: "Timber skylight",
+    type: "Residential",
+    kind: "Completed",
+  },
+  {
+    img: "work-38.webp",
+    w: 825,
+    h: 1100,
+    chapter: "interiors",
+    title: "Sunlit corridor",
+    type: "Residential",
+    kind: "Completed",
+  },
+];
+const workUrl = (name) => `gallery/${encodeURIComponent(name)}`;
+const wpad = (n) => String(n).padStart(2, "0");
+const GALLERY_SPEED = 0.8; // lower = the photos move faster while scrolling
 /* ---------- loader (shows real frame-loading progress) ---------- */
 export function Loader({ progress, ready, onDone }) {
   const root = useRef(null),
@@ -258,7 +598,7 @@ export function Header({ onNav }) {
           ["#top", "Home"],
           ["#about", "About"],
           ["#services", "Services"],
-          ["#sectors", "Residential & Commercial"],
+          ["#sectors", "Homes & Workplaces"],
           ["#gallery", "Projects"],
           ["#contact", "Contact"],
         ].map(([h, l]) => (
@@ -329,14 +669,7 @@ export function Marquee() {
     });
     return () => ctx.revert();
   }, []);
-  const items = [
-    "Architecture <em>& Design</em>",
-    "Residential <em>Construction</em>",
-    "Commercial <em>Construction</em>",
-    "Residential <em>Interiors</em>",
-    "Commercial <em>Interiors</em>",
-    "Corporate <em>Interiors</em>",
-  ];
+  const items = ["Architecture ", " <em>Construction</em>", "Interiors"];
   const row = items.map((t, i) => (
     <span key={i} dangerouslySetInnerHTML={{ __html: t }} />
   ));
@@ -349,132 +682,43 @@ export function Marquee() {
     </div>
   );
 }
-/* ---------- key facts (true facts only — edit when you have real numbers) ---------- */
-const FACTS = [
-  {
-    n: 4,
-    k: "Core services",
-    t: "Architecture, construction and interiors under one roof",
-  },
-  {
-    n: 3,
-    k: "Principal architects",
-    t: "Personally leading every project we take on",
-  },
-  { n: 2, k: "Sectors", t: "Residential homes and commercial spaces" },
-  { n: 1, k: "Team", t: "From the first dig to the finishing touches" },
-];
-
-export function Stats() {
-  const ref = useRef(null);
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: ref.current, start: "top 75%" },
-      });
-      tl.from(".lbf-head > *", {
-        y: 30,
-        autoAlpha: 0,
-        stagger: 0.1,
-        duration: 0.9,
-        ease: "power3.out",
-      })
-        .from(
-          ".lbf-item",
-          {
-            y: 40,
-            autoAlpha: 0,
-            stagger: 0.12,
-            duration: 0.9,
-            ease: "power3.out",
-          },
-          "-=.5",
-        )
-        .from(
-          ".lbf-dim",
-          {
-            scaleX: 0,
-            transformOrigin: "left center",
-            stagger: 0.12,
-            duration: 1,
-            ease: "power2.inOut",
-          },
-          "-=.9",
-        );
-
-      ref.current.querySelectorAll("[data-count]").forEach((el, i) => {
-        const end = parseFloat(el.dataset.count),
-          o = { v: 0 };
-        el.textContent = "00";
-        tl.to(
-          o,
-          {
-            v: end,
-            duration: 1.6,
-            ease: "power3.out",
-            onUpdate: () => {
-              el.textContent = String(Math.round(o.v)).padStart(2, "0");
-            },
-          },
-          0.4 + i * 0.12,
-        );
-      });
-    }, ref);
-    return () => ctx.revert();
-  }, []);
-
-  return (
-    <section className="lbf" ref={ref}>
-      <div className="lbf-grid" aria-hidden="true" />
-      <div className="lbf-wrap">
-        <header className="lbf-head">
-          <div>
-            <span className="lbf-eyebrow">At a glance</span>
-            <h2 className="lbf-title">
-              A small studio, <em>hands-on</em> from start to finish.
-            </h2>
-          </div>
-        </header>
-
-        <div className="lbf-row">
-          {FACTS.map((f, i) => (
-            <article className="lbf-item" key={f.k}>
-              <b className="lbf-num" data-count={f.n}>
-                {String(f.n).padStart(2, "0")}
-              </b>
-              <i className="lbf-dim" aria-hidden="true" />
-              <h3 className="lbf-key">{f.k}</h3>
-              <p className="lbf-text">{f.t}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-/* ---------- residential / commercial: drag-to-compare ---------- */
+/* ---------- what we build: drag-to-compare (construction | interiors) ---------- */
 /* images live in public/sectors/ (16:9, e.g. 1920×1080) */
 const sectorImg = (name) => `sectors/${encodeURIComponent(name)}`;
 
 const SECTORS = [
   {
     side: "res",
-    img: sectorImg("residential.jpg"),
-    tag: "Residential",
-    title: "Homes & Residences",
-    text: "Independent houses, villas and apartments, designed, built and finished around the way your family lives.",
-    list: ["Architecture", "Construction", "Residential interiors"],
+    img: sectorImg("interiors.webp"),
+    service: "Interiors",
+    tag: "Corporate",
+    title: "Interiors, Thoughtfully Designed",
+    text: "At Line & Build, we believe a well-designed interior should look considered, feel comfortable and work effortlessly. Every space begins with an understanding of its architecture, the people who use it and the way they live or work.From the first concept and space planning to material selection, detailed design and execution, we bring each element together with care. The result is an interior that feels cohesive, functions beautifully and is made for everyday use.",
+    list: [
+      "Residential interiors",
+      "Apartment and villa interiors",
+      "Luxury home interiors",
+      "	Modular kitchens and wardrobes",
+      "Custom furniture and joinery",
+      "Commercial and office interiors",
+      "Renovation and remodelling",
+      "Lighting, finishes and styling",
+    ],
   },
   {
     side: "com",
-    img: sectorImg("commercial.jpg"),
-    tag: "Commercial",
-    title: "Commercial & Corporate",
-    text: "Commercial buildings, offices and corporate interiors, planned for the way your business works and built to schedule.",
+    img: sectorImg("construction.webp"),
+    service: "construction",
+    tag: "Residential & Commercial",
+    title: "Built with Purpose. Delivered with Care.",
+    text: "Line & Build undertakes construction projects across residential, commercial and corporate sectors. From independent homes, villas and luxury residences to commercial buildings, corporate offices, institutional spaces and larger developments, we bring planning, coordination and execution together under one process. Our work spans every stage of construction, including site development, foundations, structural and civil works, engineering coordination, and interior and exterior finishes. With close attention to workmanship, quality and project management, we aim to deliver spaces that are built to perform, endure and serve the people who use them.",
     list: [
-      "Commercial design",
-      "Commercial construction",
-      "Corporate interiors",
+      "Corporate offices",
+      "Commercial interiors",
+      "Space planning",
+      "Custom furniture & joinery",
+      "Lighting & finishes",
+      "Renovation & remodelling",
     ],
   },
 ];
@@ -486,40 +730,28 @@ export function Sectors() {
 
   const setSplit = (v) => {
     split.current.v = Math.min(92, Math.max(8, v));
-    frame.current.style.setProperty("--s", split.current.v);
-    // the mobile caption below the frame reads the same value
-    if (ref.current) ref.current.style.setProperty("--s", split.current.v);
+    ref.current.style.setProperty("--s", split.current.v);
+    ref.current.dataset.side =
+      split.current.v > 56 ? "res" : split.current.v < 44 ? "com" : "both";
   };
   const goTo = (v) =>
     gsap.to(split.current, {
       v,
       duration: 0.9,
       ease: "power3.inOut",
+      overwrite: true,
       onUpdate: () => setSplit(split.current.v),
     });
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const el = frame.current;
-    const ctx = gsap.context(() => {
-      // frame opens up as it scrolls in, then the divider sweeps once as a hint
-      gsap.fromTo(
-        el,
-        { clipPath: "inset(10% 8% 10% 8%)" },
-        {
-          clipPath: "inset(0% 0% 0% 0%)",
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 90%",
-            end: "top 35%",
-            scrub: 1,
-          },
-        },
-      );
+
+    // when the frame comes on screen: open it up, then sweep the divider once as a hint
+    let io = null;
+    const reveal = () => {
+      ref.current.classList.add("in");
       gsap
-        .timeline({
-          scrollTrigger: { trigger: el, start: "top 45%", once: true },
-        })
+        .timeline({ delay: 0.7 })
         .to(split.current, {
           v: 66,
           duration: 0.9,
@@ -538,22 +770,19 @@ export function Sectors() {
           ease: "power2.out",
           onUpdate: () => setSplit(split.current.v),
         });
-      // gentle settle-in zoom (no vertical drift, so the 16:9 image is never cut off)
-      gsap.fromTo(
-        el.querySelectorAll(".lbs-img"),
-        { scale: 1.05 },
-        {
-          scale: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: el,
-            start: "top bottom",
-            end: "center center",
-            scrub: true,
-          },
+    };
+    if ("IntersectionObserver" in window) {
+      io = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            reveal();
+            io.disconnect();
+          }
         },
+        { threshold: 0.25 },
       );
-    }, ref);
+      io.observe(el);
+    } else reveal();
 
     // drag
     let dragging = false;
@@ -577,7 +806,7 @@ export function Sectors() {
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", up); // phones: a vertical swipe cancels the drag
     return () => {
-      ctx.revert();
+      if (io) io.disconnect();
       el.removeEventListener("pointerdown", down);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
@@ -586,33 +815,43 @@ export function Sectors() {
   }, []);
 
   return (
-    <section id="sectors" className="lbs" ref={ref} style={{ "--s": 50 }}>
-      <div className="lbs-wrap">
-        <div className="lbs-head">
+    <section
+      id="sectors"
+      className="lbk"
+      ref={ref}
+      style={{ "--s": 50 }}
+      data-side="both"
+    >
+      <div className="lbk-wrap">
+        <div className="lbk-head">
           <div>
-            <div className="eyebrow">What we build</div>
+            <div className="lbk-eyebrow">What we build</div>
             <Heading a="Homes and" b="workplaces." />
           </div>
           <p data-reveal>
-            Whether it's a family home or a corporate office, architecture,
-            construction and interiors stay with one team, under one roof.
+            We build homes and residences from the ground up, and design
+            interiors for commercial and corporate spaces, with one team under
+            one roof.
           </p>
         </div>
 
-        <div className="lbs-frame" ref={frame} style={{ "--s": 50 }}>
-          <i className="lbs-crop tl" />
-          <i className="lbs-crop tr" />
-          <i className="lbs-crop bl" />
-          <i className="lbs-crop br" />
+        <div className="lbk-frame" ref={frame}>
+          <i className="lbk-crop tl" />
+          <i className="lbk-crop tr" />
+          <i className="lbk-crop bl" />
+          <i className="lbk-crop br" />
 
           {SECTORS.map((s) => (
-            <div className={`lbs-pane ${s.side}`} key={s.side}>
+            <div className={`lbk-pane ${s.side}`} key={s.side}>
               <div
-                className="lbs-img"
+                className="lbk-img"
                 style={{ backgroundImage: `url("${s.img}")` }}
               />
-              <div className="lbs-copy">
-                <small>{s.tag}</small>
+              <div className="lbk-copy">
+                <div className="lbk-tags">
+                  <small className="svc">{s.service}</small>
+                  <small>{s.tag}</small>
+                </div>
                 <h4>{s.title}</h4>
                 <p>{s.text}</p>
                 <ul>
@@ -624,8 +863,8 @@ export function Sectors() {
             </div>
           ))}
 
-          <div className="lbs-divider" aria-hidden="true">
-            <span className="lbs-handle">
+          <div className="lbk-divider" aria-hidden="true">
+            <span className="lbk-handle">
               <svg viewBox="0 0 24 24" width="18" height="18">
                 <path
                   d="M9 6l-6 6 6 6M15 6l6 6-6 6"
@@ -636,14 +875,17 @@ export function Sectors() {
               </svg>
             </span>
           </div>
-          <span className="lbs-hint">Drag to compare</span>
+          <span className="lbk-hint">Drag to compare</span>
         </div>
 
-        {/* mobile only: the side you're looking at is described below the image */}
-        <div className="lbs-cap" aria-live="polite">
+        {/* phones: both sides described below the photo */}
+        <div className="lbk-cap">
           {SECTORS.map((s) => (
-            <div className={`lbs-cap-item ${s.side}`} key={s.side}>
-              <small>{s.tag}</small>
+            <div className={`lbk-cap-item ${s.side}`} key={s.side}>
+              <div className="lbk-tags">
+                <small className="svc">{s.service}</small>
+                <small>{s.tag}</small>
+              </div>
               <h4>{s.title}</h4>
               <p>{s.text}</p>
               <ul>
@@ -655,15 +897,15 @@ export function Sectors() {
           ))}
         </div>
 
-        <div className="lbs-switch">
+        <div className="lbk-switch">
           <button onClick={() => goTo(82)}>
-            <b>01</b> Residential
+            <b>01</b> Construction<span className="lbk-more"> · Homes</span>
           </button>
           <button onClick={() => goTo(50)} className="mid">
             Both
           </button>
           <button onClick={() => goTo(18)}>
-            Commercial <b>02</b>
+            Interiors<span className="lbk-more"> · Commercial</span> <b>02</b>
           </button>
         </div>
       </div>
@@ -711,7 +953,7 @@ export function Services() {
     <section id="services" className="pad lb-services" ref={ref}>
       <div className="sec-head">
         <div className="eyebrow">Services</div>
-        <Heading a="Architecture, construction" b="& interiors." />
+        <Heading a="Architecture | construction" b="& interiors." />
       </div>
       <div className="lb-svcs">
         {SERVICES.map((s, i) => (
@@ -760,297 +1002,207 @@ export function Services() {
 /* ---------- horizontal gallery ---------- */
 export function Gallery() {
   const ref = useRef(null),
-    track = useRef(null);
+    track = useRef(null),
+    bar = useRef(null),
+    count = useRef(null),
+    chapName = useRef(null),
+    tabs = useRef(null),
+    goTo = useRef(() => {});
+
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray(".lbg-card", track.current);
+      const marks = gsap.utils.toArray(".lbg-chapter", track.current);
+      const imgs = cards.map((c) => c.querySelector(".lbg-img"));
+      let cardMid = [],
+        markLeft = [],
+        lastChap = -1,
+        lastCount = -1;
+
+      const measure = () => {
+        cardMid = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+        markLeft = marks.map((c) => c.offsetLeft);
+      };
       const dist = () =>
         Math.max(0, track.current.scrollWidth - window.innerWidth);
+
+      const update = (progress) => {
+        const vw = window.innerWidth;
+        const moved = progress * dist(); // how far the track has slid
+
+        bar.current.style.transform = `scaleX(${progress})`;
+
+        // counter (only touch the page when the number really changes)
+        const centre = moved + vw * (0.5 + 0.5 * progress); // reaches the last card at the end
+        let n = 0;
+        while (n < cardMid.length && cardMid[n] <= centre) n++;
+        n = Math.max(1, n);
+        if (n !== lastCount) {
+          lastCount = n;
+          count.current.textContent = wpad(n);
+        }
+
+        // chapter name + active tab
+        let ci = 0;
+        markLeft.forEach((x, i) => {
+          if (x <= centre) ci = i;
+        });
+        if (ci !== lastChap) {
+          lastChap = ci;
+          chapName.current.textContent = WORK_CHAPTERS[ci].name;
+          tabs.current
+            .querySelectorAll("button")
+            .forEach((b, i) => b.classList.toggle("on", i === ci));
+        }
+
+        // gentle parallax inside each visible photo, in exact step with the track
+        for (let i = 0; i < imgs.length; i++) {
+          const d = (cardMid[i] - moved - vw / 2) / vw; // -1 … 1 across the screen
+          if (d < -1.3 || d > 1.3) continue; // off screen: skip
+          imgs[i].style.transform =
+            `translate3d(${(-d * 24).toFixed(1)}px,0,0) scale(1.1)`;
+        }
+      };
+
+      gsap.set(track.current, { force3D: true });
       const tw = gsap.to(track.current, {
         x: () => -dist(),
         ease: "none",
         scrollTrigger: {
           trigger: ref.current,
           start: "top top",
-          end: () => "+=" + dist(),
+          end: () => "+=" + dist() * GALLERY_SPEED,
           pin: true,
-          scrub: 1,
+          scrub: true, // follows Lenis directly (no extra lag = no shaking)
           invalidateOnRefresh: true,
-          anticipatePin: 1,
+          onRefresh: (self) => {
+            measure();
+            update(self.progress);
+          },
+          onUpdate: (self) => update(self.progress),
         },
       });
-      gsap.utils.toArray(".lbg-frame .lbg-img").forEach((img) =>
-        gsap.fromTo(
-          img,
-          { xPercent: -4 },
-          {
-            xPercent: 4,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img.parentNode,
-              containerAnimation: tw,
-              start: "left right",
-              end: "right left",
-              scrub: true,
-            },
-          },
-        ),
-      );
+      measure();
+      update(0);
+
+      // clicking "Construction" / "Interiors" scrolls to that chapter
+      goTo.current = (i) => {
+        const st = tw.scrollTrigger;
+        const pad =
+          parseFloat(getComputedStyle(track.current).paddingLeft) || 0;
+        const top =
+          st.start + Math.max(0, markLeft[i] - pad) * GALLERY_SPEED + 2;
+        window.scrollTo({ top: Math.min(top, st.end), behavior: "smooth" });
+      };
+
+      // re-measure once all photos have loaded (sizes can shift slightly)
+      const onLoad = () => ScrollTrigger.refresh();
+      window.addEventListener("load", onLoad);
+      return () => window.removeEventListener("load", onLoad);
     }, ref);
     return () => ctx.revert();
   }, []);
+
+  let n = 0;
   return (
     <section id="gallery" className="lbg" ref={ref}>
       <div className="lbg-head">
-        <div className="lbg-eyebrow">Projects</div>
-        <Heading a="The project," b="frame by frame." />
-        <p data-reveal>
-          Moments from the build you just walked through, from the first pillars
-          to the finished living spaces.
-        </p>
-      </div>
-      <div className="lbg-track" ref={track}>
-        {STILLS.map((s) => (
-          <div className="lbg-card" key={s.title}>
-            <div className="lbg-frame">
-              <div
-                className="lbg-img"
-                style={{ backgroundImage: `url("${galleryUrl(s.img)}")` }}
-              />
-            </div>
-            <div className="lbg-cap">
-              <h6>{s.title}</h6>
-              <span>{s.tag}</span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-/* ---------- materials: library viewer ---------- */
-const MATS = [
-  {
-    id: "marble",
-    name: "Italian Marble",
-    note: "Mirror-polished flooring",
-    svc: "Interiors",
-  },
-  {
-    id: "wood",
-    name: "Fluted Wood Panelling",
-    note: "Feature walls & TV units",
-    svc: "Interiors",
-  },
-  {
-    id: "stone",
-    name: "Textured Stone Finish",
-    note: "Hand-applied wall texture",
-    svc: "Interiors",
-  },
-  {
-    id: "concrete",
-    name: "Design-mix Concrete",
-    note: "Cube-tested quality",
-    svc: "Construction",
-  },
-  {
-    id: "cladding",
-    name: "ACP Façade Cladding",
-    note: "Weatherproof, colour-fast",
-    svc: "Construction",
-  },
-  {
-    id: "glass",
-    name: "Aluminium Glazing",
-    note: "Slim frames, clear views",
-    svc: "Construction",
-  },
-];
-const MAT_SVCS = ["All", "Construction", "Interiors"];
-const matUrl = (id) => `materials/${id}.webp`;
-const pad2 = (n) => String(n).padStart(2, "0");
-
-export function Materials() {
-  const ref = useRef(null),
-    stage = useRef(null),
-    lens = useRef(null);
-  const [cur, setCur] = useState({ a: 0, p: 0 }); // active + previous (for the wipe)
-  const [svc, setSvc] = useState("All");
-  const [auto, setAuto] = useState(true);
-  const active = MATS[cur.a];
-
-  const show = (i) => setCur((c) => (c.a === i ? c : { a: i, p: c.a }));
-  const pick = (i) => {
-    setAuto(false);
-    show(i);
-  };
-  const pickSvc = (s) => {
-    setAuto(false);
-    setSvc(s);
-    const first = MATS.findIndex((m) => s === "All" || m.svc === s);
-    if (first > -1 && !(s === "All" || MATS[cur.a].svc === s)) show(first);
-  };
-
-  // autoplay until the visitor interacts
-  useEffect(() => {
-    if (!auto) return;
-    const t = setInterval(
-      () => setCur((c) => ({ a: (c.a + 1) % MATS.length, p: c.a })),
-      3800,
-    );
-    return () => clearInterval(t);
-  }, [auto]);
-
-  // entrance
-  // entrance (elements stay visible if the trigger never fires)
-  useLayoutEffect(() => {
-    const ctx = gsap.context(() => {
-      const opts = {
-        immediateRender: false,
-        clearProps: "transform,opacity,visibility",
-      };
-      const tl = gsap.timeline({
-        scrollTrigger: { trigger: ".lbm-body", start: "top 85%", once: true },
-      });
-      tl.from(".lbm-chips button", {
-        y: 20,
-        autoAlpha: 0,
-        stagger: 0.06,
-        duration: 0.6,
-        ease: "power3.out",
-        ...opts,
-      })
-        .from(
-          ".lbm-row",
-          {
-            x: -30,
-            autoAlpha: 0,
-            stagger: 0.07,
-            duration: 0.7,
-            ease: "power3.out",
-            ...opts,
-          },
-          "-=.3",
-        )
-        .from(
-          ".lbm-cap",
-          { y: 30, autoAlpha: 0, duration: 0.8, ease: "power3.out", ...opts },
-          0.3,
-        );
-    }, ref);
-    const t = setTimeout(() => ScrollTrigger.refresh(), 600); // re-measure after pinned sections above are set up
-    return () => {
-      ctx.revert();
-      clearTimeout(t);
-    };
-  }, []);
-
-  // magnifier lens
-  const ZOOM = 2.4,
-    L = 180;
-  const onMove = (e) => {
-    const r = stage.current.getBoundingClientRect(),
-      el = lens.current;
-    const x = e.clientX - r.left,
-      y = e.clientY - r.top;
-    el.style.transform = `translate(${x - L / 2}px, ${y - L / 2}px)`;
-    el.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
-    el.style.backgroundPosition = `${-(x * ZOOM - L / 2)}px ${-(y * ZOOM - L / 2)}px`;
-  };
-
-  return (
-    <section
-      id="materials"
-      className={`lbm${auto ? " is-auto" : ""}`}
-      ref={ref}
-    >
-      <div className="lbm-wrap">
-        <div className="lbm-head">
-          <div>
-            <div className="eyebrow">Materials</div>
-            <Heading a="Finishes that" b="last." />
-          </div>
-          <p data-reveal>
-            Every swatch here is taken from a real project. We specify, source
-            and inspect each material ourselves.
+        <div className="lbg-eyebrow">Our Work</div>
+        <Heading a="A look at what" b="we've built." />
+        <div className="lbg-intro" data-reveal>
+          <p className="lbg-lead">
+            Every project tells a story of planning, coordination and execution.
+          </p>
+          <p>
+            Explore a selection of our previous projects, showcasing our
+            experience across residential, commercial and corporate spaces. Each
+            project reflects our approach to design, construction and execution,
+            from the initial stages of development to the finer details of
+            completion. These works represent the range of spaces we have been
+            involved in and the standards we strive to maintain with every
+            project.
           </p>
         </div>
+      </div>
 
-        <div className="lbm-body">
-          {/* left: spec list */}
-          <div className="lbm-side">
-            <div className="lbm-chips">
-              {MAT_SVCS.map((s) => (
-                <button
-                  key={s}
-                  className={svc === s ? "on" : ""}
-                  onClick={() => pickSvc(s)}
+      <div className="lbg-track" ref={track}>
+        {WORK_CHAPTERS.flatMap((ch) => {
+          const items = WORKS.filter((p) => p.chapter === ch.key);
+          return [
+            <div className="lbg-chapter" key={"ch-" + ch.key}>
+              <span className="lbg-chapter-no">{ch.no}</span>
+              <h5>{ch.name}</h5>
+              <p>{ch.note}</p>
+              <small>{items.length} photos</small>
+            </div>,
+            ...items.map((p) => {
+              n += 1;
+              return (
+                <figure
+                  className="lbg-card"
+                  key={p.img}
+                  style={{ "--ar": p.w / p.h }}
                 >
-                  {s}
-                </button>
-              ))}
-            </div>
-            <ol className="lbm-list">
-              {MATS.map((m, i) => {
-                const dim = svc !== "All" && m.svc !== svc;
-                return (
-                  <li key={m.id}>
-                    <button
-                      className={`lbm-row${i === cur.a ? " on" : ""}${dim ? " dim" : ""}`}
-                      onClick={() => pick(i)}
-                      onMouseEnter={() => !dim && !auto && show(i)}
-                      disabled={dim}
+                  <div className="lbg-frame">
+                    <div
+                      className="lbg-img"
+                      style={{ backgroundImage: `url("${workUrl(p.img)}")` }}
+                      role="img"
+                      aria-label={`${p.title}, ${p.type}`}
+                    />
+                    <span
+                      className={
+                        "lbg-kind" +
+                        (p.kind === "Completed"
+                          ? " done"
+                          : p.kind === "On Site"
+                            ? " site"
+                            : "")
+                      }
                     >
-                      <span className="n">{pad2(i + 1)}</span>
-                      <span className="t">{m.name}</span>
-                      <span className={`s ${m.svc.toLowerCase()}`}>
-                        {m.svc}
-                      </span>
-                      {i === cur.a && (
-                        <i key={cur.a + String(auto)} className="bar" />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
+                      {p.kind}
+                    </span>
+                  </div>
+                  <figcaption className="lbg-cap">
+                    <span>
+                      <em>{wpad(n)}</em>
+                      {p.type}
+                    </span>
+                    <h6>{p.title}</h6>
+                  </figcaption>
+                </figure>
+              );
+            }),
+          ];
+        })}
+      </div>
 
-          {/* right: sample stage */}
-          <div className="lbm-view">
-            <div className="lbm-stage" ref={stage} onPointerMove={onMove}>
-              {MATS.map((m, i) => (
-                <div
-                  key={m.id}
-                  className={`lbm-sw${i === cur.a ? " on" : i === cur.p ? " prev" : ""}`}
-                  style={{ backgroundImage: `url(${matUrl(m.id)})` }}
-                />
-              ))}
-              <div
-                className="lbm-lens"
-                ref={lens}
-                style={{ backgroundImage: `url(${matUrl(active.id)})` }}
-              />
-              <span className="lbm-count">
-                {pad2(cur.a + 1)} <em>/ {pad2(MATS.length)}</em>
-              </span>
-              <span className="lbm-zoom">Hover to inspect</span>
-            </div>
-            <div className="lbm-cap" key={cur.a}>
-              <div>
-                <span className={`lbm-svc ${active.svc.toLowerCase()}`}>
-                  {active.svc}
-                </span>
-                <h4>{active.name}</h4>
-              </div>
-              <p>{active.note}</p>
-            </div>
+      <div className="lbg-progress">
+        <div className="lbg-tabs" ref={tabs}>
+          {WORK_CHAPTERS.map((ch, i) => (
+            <button
+              key={ch.key}
+              type="button"
+              className={i === 0 ? "on" : ""}
+              onClick={() => goTo.current(i)}
+            >
+              {ch.name}
+            </button>
+          ))}
+        </div>
+        <div className="lbg-count">
+          <b ref={count}>01</b>
+          <div className="lbg-progress-bar">
+            <i ref={bar} />
           </div>
+          <span>{wpad(WORKS.length)}</span>
+          <em ref={chapName}>{WORK_CHAPTERS[0].name}</em>
         </div>
       </div>
     </section>
   );
 }
+
 /* ---------- process ---------- */
 const STEPS = [
   ["Consult", "We understand your brief, site and budget."],
@@ -1171,7 +1323,7 @@ export function Contact() {
     <section id="contact" className="lbc">
       <div className="lbc-head">
         <div className="lbc-eyebrow">Start a project</div>
-        <Heading a="Let's build" b="something lasting." />
+        <Heading a="Let's talk about" b="your space" />
       </div>
 
       <div className="lbc-grid">
@@ -1299,7 +1451,7 @@ export function Footer({ onNav }) {
           </p>
         </div>
       </div>
-      <div className="big">LINE AND BUILD</div>
+
       <div className="row">
         <span>
           © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.

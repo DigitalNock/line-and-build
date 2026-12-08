@@ -31,19 +31,19 @@ const STEPS = [
     k: "01",
     t: "Foundation",
     h: "Who we are",
-    p: `Line And Build is a Bengaluru architecture and construction studio led by ${COMPANY.architects[0].name} and ${COMPANY.architects[1].name}. We take every project from the first sketch and soil test to the final coat of paint.`,
+    p: `Line & Build is an architecture, construction and interiors company founded by Ar. Mohammed Inayath and Ar.Sunil Kumar Rathor. We bring design expertise, technical knowledge and an experienced, multidisciplinary team under one roof. With a focus on quality, transparency and accountability, we create spaces that are built to last, not just designed to impress.`,
   },
   {
     k: "02",
     t: "Structure",
     h: "What we do",
-    p: "Architecture, structural coordination, turnkey construction and interiors for homes and commercial spaces, all handled by one accountable team, under one roof.",
+    p: "We undertake architecture, structural coordination, construction and interior projects for homes, bringing every stage together under one roof. Our team handles design development, drafting, structural coordination, estimation, site inspections and project execution. From the initial soil test and groundwork to the final finishes, we take responsibility for bringing the entire project together.",
   },
   {
     k: "03",
     t: "Finishing Touches",
     h: "How we work",
-    p: "Clear drawings, honest estimates, regular site updates and finishes we would be proud to live with. That is the Line And Build standard.",
+    p: "We believe a good project depends on clear communication and consistent execution. Our clients receive transparent estimates, regular site updates and a team that remains accountable at every stage. We coordinate every detail, monitor workmanship and maintain quality standards throughout. We believe in finishes we are proud to live with. That is the Line & Build standard.",
   },
 ];
 
@@ -52,10 +52,12 @@ const tel = (n) => "tel:" + n.replace(/\s/g, "");
 /* ---------- sketch → reality panel ----------
    Each stage shows an architect's pencil sketch of the real site photo.
    The sketch draws itself, then a yellow scan line turns it into the photo. */
+/* ✏️ Stages shown in the panel, in order. Each needs about/<k>.webp and about/<k>-sketch.webp.
+   Add or remove entries freely — the animation adapts to however many there are. */
 const SHOTS = [
-  { k: "foundation", label: "RCC footings & starter bars", lvl: "−1.50 m" },
-  { k: "structure", label: "RCC frame topping out", lvl: "+21.00 m" },
-  { k: "finishing", label: "Façade, glazing & finishes", lvl: "Handover" },
+  { k: "structure", label: "RCC frame topping out", lvl: "Structure" },
+  { k: "finishing", label: "Façade, glazing & finishes", lvl: "Façade" },
+  { k: "interior", label: "Interiors & finishing touches", lvl: "Interiors" },
 ];
 function Reality() {
   return (
@@ -99,6 +101,7 @@ export function About() {
   useLayoutEffect(() => {
     const q = gsap.utils.selector(root);
     const STAGE_SECONDS = 6; // ⏱ how long each stage (sketch → scan → photo) lasts
+    const N = SHOTS.length; // number of stages in the panel
 
     const ctx = gsap.context(() => {
       // starting state
@@ -133,49 +136,58 @@ export function About() {
         repeat: -1,
         onUpdate() {
           const p = tl.progress();
-          setStep(p < 0.34 ? 0 : p < 0.67 ? 1 : 2);
+          setStep(Math.min(STEPS.length - 1, Math.floor(p * STEPS.length)));
           gsap.set(q(".lab-bar i"), { scaleX: p });
         },
       });
       tl.to({}, { duration: 1 }, 0);
+      const k = 3 / N; // keeps each stage's internal timing identical however many stages there are
       shots.forEach((fig, i) => {
-        const t = i / 3,
+        const t = i / N,
           sk = fig.querySelector(".sketch"),
           ph = fig.querySelector(".photo"),
           sc = fig.querySelector(".scan");
         if (i > 0)
           tl.to(
             [shots[i - 1], calls[i - 1]],
-            { autoAlpha: 0, duration: 0.03 },
+            { autoAlpha: 0, duration: 0.03 * k },
             t,
           );
-        tl.to(fig, { autoAlpha: 1, duration: 0.02 }, t)
-          .to(calls[i], { autoAlpha: 1, y: 0, duration: 0.04 }, t + 0.02)
-          .call(() => mode && mode.classList.remove("real"), null, t + 0.01)
+        tl.to(fig, { autoAlpha: 1, duration: 0.02 * k }, t)
+          .to(
+            calls[i],
+            { autoAlpha: 1, y: 0, duration: 0.04 * k },
+            t + 0.02 * k,
+          )
+          .call(() => mode && mode.classList.remove("real"), null, t + 0.01 * k)
           .to(
             sk,
-            { clipPath: "inset(0% 0% 0% 0%)", duration: 0.12, ease: "none" },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              duration: 0.12 * k,
+              ease: "none",
+            },
             t,
           ) // sketch draws top → bottom
-          .to(sc, { autoAlpha: 1, duration: 0.01 }, t + 0.14)
-          .call(() => mode && mode.classList.add("real"), null, t + 0.15)
+          .to(sc, { autoAlpha: 1, duration: 0.01 * k }, t + 0.14 * k)
+          .call(() => mode && mode.classList.add("real"), null, t + 0.15 * k)
           .to(
             sc,
-            { left: "100%", duration: 0.13, ease: "power1.inOut" },
-            t + 0.14,
+            { left: "100%", duration: 0.13 * k, ease: "power1.inOut" },
+            t + 0.14 * k,
           ) // yellow scan line sweeps
           .to(
             ph,
             {
               clipPath: "inset(0% 0% 0% 0%)",
-              duration: 0.13,
+              duration: 0.13 * k,
               ease: "power1.inOut",
             },
-            t + 0.14,
+            t + 0.14 * k,
           ) // photo revealed behind it
-          .to(sk, { autoAlpha: 0, duration: 0.05 }, t + 0.25)
-          .to(sc, { autoAlpha: 0, duration: 0.01 }, t + 0.27)
-          .to(ph, { scale: 1, duration: 0.33, ease: "none" }, t); // slow push-in
+          .to(sk, { autoAlpha: 0, duration: 0.05 * k }, t + 0.25 * k)
+          .to(sc, { autoAlpha: 0, duration: 0.01 * k }, t + 0.27 * k)
+          .to(ph, { scale: 1, duration: 1 / N, ease: "none" }, t); // slow push-in
       });
       // fade the last photo out so the loop restarts cleanly
       tl.to(
@@ -183,7 +195,7 @@ export function About() {
         { autoAlpha: 0, duration: 0.025 },
         0.975,
       );
-      tl.duration(STAGE_SECONDS * 3);
+      tl.duration(STAGE_SECONDS * N);
 
       // play only while the section is on screen (saves battery / CPU)
       ScrollTrigger.create({

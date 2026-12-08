@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useState, useRef, useEffect, useLayoutEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -9,11 +9,9 @@ import {
   Cursor,
   Header,
   Marquee,
-  Stats,
   Sectors,
   Services,
   Gallery,
-  Materials,
   Contact,
   Footer,
   COMPANY,
@@ -21,9 +19,9 @@ import {
 import { Process } from "./components/Process.jsx";
 import { VideoGallery } from "./components/VideoGallery.jsx";
 import { BrandPartners } from "./components/BrandPartners.jsx";
-import { Testimonials } from "./components/Testimonials.jsx";
 import { ConsultModal } from "./components/ConsultModal.jsx";
 import { BackToTop } from "./components/BackToTop.jsx";
+import BuildJourney from "./components/BuildJourney.jsx";
 
 export default function App() {
   const [loadP, setLoadP] = useState(0);
@@ -150,15 +148,13 @@ export default function App() {
       />
       <About />
       <Marquee />
-      <Stats />
       <Sectors />
+      <BuildJourney />
       <Services />
       <Gallery />
       <VideoGallery />
-      <Materials />
       <Process />
       <BrandPartners />
-      <Testimonials />
       <Contact />
       <Footer onNav={onNav} />
       <BackToTop onNav={onNav} />
