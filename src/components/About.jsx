@@ -29,19 +29,19 @@ const COMPANY = {
 const STEPS = [
   {
     k: "01",
-    t: "Foundation",
+    t: "Consult",
     h: "Who we are",
     p: `Line & Build is an architecture, construction and interiors company founded by Ar. Mohammed Inayath and Ar.Sunil Kumar Rathor. We bring design expertise, technical knowledge and an experienced, multidisciplinary team under one roof. With a focus on quality, transparency and accountability, we create spaces that are built to last, not just designed to impress.`,
   },
   {
     k: "02",
-    t: "Structure",
+    t: "Design",
     h: "What we do",
     p: "We undertake architecture, structural coordination, construction and interior projects for homes, bringing every stage together under one roof. Our team handles design development, drafting, structural coordination, estimation, site inspections and project execution. From the initial soil test and groundwork to the final finishes, we take responsibility for bringing the entire project together.",
   },
   {
     k: "03",
-    t: "Finishing Touches",
+    t: "Execute",
     h: "How we work",
     p: "We believe a good project depends on clear communication and consistent execution. Our clients receive transparent estimates, regular site updates and a team that remains accountable at every stage. We coordinate every detail, monitor workmanship and maintain quality standards throughout. We believe in finishes we are proud to live with. That is the Line & Build standard.",
   },

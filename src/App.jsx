@@ -21,7 +21,6 @@ import { VideoGallery } from "./components/VideoGallery.jsx";
 import { BrandPartners } from "./components/BrandPartners.jsx";
 import { ConsultModal } from "./components/ConsultModal.jsx";
 import { BackToTop } from "./components/BackToTop.jsx";
-import BuildJourney from "./components/BuildJourney.jsx";
 
 export default function App() {
   const [loadP, setLoadP] = useState(0);
@@ -149,7 +148,6 @@ export default function App() {
       <About />
       <Marquee />
       <Sectors />
-      <BuildJourney />
       <Services />
       <Gallery />
       <VideoGallery />

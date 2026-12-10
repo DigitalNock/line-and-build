@@ -94,170 +94,76 @@ const WORKS = [
   /* ---- CONSTRUCTION ---- */
   {
     img: "work-01.webp",
-    w: 510,
-    h: 569,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Sculpted concrete villa",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-02.webp",
-    w: 495,
-    h: 555,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Villa with circular cut-outs",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-03.webp",
-    w: 416,
-    h: 555,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Wood-clad façade",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-04.webp",
-    w: 825,
-    h: 1100,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Exposed concrete shell",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-05.webp",
-    w: 825,
-    h: 1100,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Textured façade",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-06.webp",
-    w: 619,
-    h: 1100,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Mixed-use building",
-    type: "Commercial",
-    kind: "On Site",
   },
   {
     img: "work-07.webp",
-    w: 533,
-    h: 569,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Porthole-window residence",
-    type: "Residential",
-    kind: "On Site",
   },
   {
     img: "work-08.webp",
-    w: 619,
-    h: 1100,
+    w: 900,
+    h: 900,
     chapter: "construction",
-    title: "Villa in RCC frame",
-    type: "Residential",
-    kind: "On Site",
   },
-  {
-    img: "work-09.webp",
-    w: 1280,
-    h: 960,
-    chapter: "construction",
-    title: "Steel stair & terrace",
-    type: "Residential",
-    kind: "On Site",
-  },
-  {
-    img: "work-10.webp",
-    w: 1280,
-    h: 591,
-    chapter: "construction",
-    title: "Steel-roof commercial hall",
-    type: "Commercial",
-    kind: "On Site",
-  },
-  {
-    img: "work-11.webp",
-    w: 1280,
-    h: 591,
-    chapter: "construction",
-    title: "Blockwork & columns",
-    type: "Commercial",
-    kind: "On Site",
-  },
-  {
-    img: "work-12.webp",
-    w: 319,
-    h: 568,
-    chapter: "construction",
-    title: "Façade under scaffolding",
-    type: "Residential",
-    kind: "On Site",
-  },
-  {
-    img: "work-13.webp",
-    w: 1280,
-    h: 591,
-    chapter: "construction",
-    title: "Columns & steel deck",
-    type: "Commercial",
-    kind: "On Site",
-  },
-  {
-    img: "work-14.webp",
-    w: 1650,
-    h: 1100,
-    chapter: "construction",
-    title: "Finished entrance façade",
-    type: "Residential",
-    kind: "Completed",
-  },
+
   /* ---- INTERIORS ---- */
   {
     img: "work-15.webp",
     w: 1956,
     h: 1100,
     chapter: "interiors",
-    title: "Dining room",
-    type: "Residential",
-    kind: "3D Design",
   },
-  {
-    img: "work-16.webp",
-    w: 1650,
-    h: 1100,
-    chapter: "interiors",
-    title: "Dining room",
-    type: "Residential",
-    kind: "Completed",
-  },
+
   {
     img: "work-17.webp",
     w: 1956,
     h: 1100,
     chapter: "interiors",
-    title: "Master bedroom",
-    type: "Residential",
-    kind: "3D Design",
   },
   {
     img: "work-18.webp",
     w: 1956,
     h: 1100,
     chapter: "interiors",
-    title: "Master bedroom",
-    type: "Residential",
-    kind: "3D Design",
   },
   {
     img: "work-19.webp",
-    w: 733,
+    w: 1533,
     h: 1100,
     chapter: "interiors",
     title: "Master bedroom",
@@ -270,24 +176,6 @@ const WORKS = [
     h: 1100,
     chapter: "interiors",
     title: "Study & media wall",
-    type: "Residential",
-    kind: "Completed",
-  },
-  {
-    img: "work-21.webp",
-    w: 733,
-    h: 1100,
-    chapter: "interiors",
-    title: "Media wall",
-    type: "Residential",
-    kind: "Completed",
-  },
-  {
-    img: "work-22.webp",
-    w: 825,
-    h: 1100,
-    chapter: "interiors",
-    title: "Wardrobe & study",
     type: "Residential",
     kind: "Completed",
   },
@@ -381,24 +269,7 @@ const WORKS = [
     type: "Residential",
     kind: "Completed",
   },
-  {
-    img: "work-33.webp",
-    w: 1650,
-    h: 1100,
-    chapter: "interiors",
-    title: "Kitchen hob & quartz",
-    type: "Residential",
-    kind: "Completed",
-  },
-  {
-    img: "work-34.webp",
-    w: 617,
-    h: 1100,
-    chapter: "interiors",
-    title: "Dining chandelier",
-    type: "Residential",
-    kind: "Completed",
-  },
+
   {
     img: "work-35.webp",
     w: 1496,
@@ -408,15 +279,7 @@ const WORKS = [
     type: "Residential",
     kind: "3D Design",
   },
-  {
-    img: "work-36.webp",
-    w: 1280,
-    h: 960,
-    chapter: "interiors",
-    title: "Living hall fit-out",
-    type: "Residential",
-    kind: "On Site",
-  },
+
   {
     img: "work-37.webp",
     w: 825,
@@ -434,6 +297,12 @@ const WORKS = [
     title: "Sunlit corridor",
     type: "Residential",
     kind: "Completed",
+  },
+  {
+    img: "work-16.webp",
+    w: 1650,
+    h: 1100,
+    chapter: "interiors",
   },
 ];
 const workUrl = (name) => `gallery/${encodeURIComponent(name)}`;
@@ -488,15 +357,6 @@ export function Loader({ progress, ready, onDone }) {
       </div>
       <div className="mid">
         <img src={COMPANY.logoLight} alt={COMPANY.name} />
-      </div>
-      <div className="bot">
-        <div className="count" ref={count}>
-          0
-        </div>
-        <div className="bar">
-          <i ref={bar} />
-        </div>
-        <span className="lb-loader-city">Bengaluru</span>
       </div>
     </div>
   );
@@ -850,15 +710,9 @@ export function Sectors() {
               <div className="lbk-copy">
                 <div className="lbk-tags">
                   <small className="svc">{s.service}</small>
-                  <small>{s.tag}</small>
                 </div>
                 <h4>{s.title}</h4>
                 <p>{s.text}</p>
-                <ul>
-                  {s.list.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
               </div>
             </div>
           ))}
@@ -999,210 +853,193 @@ export function Services() {
     </section>
   );
 }
-/* ---------- horizontal gallery ---------- */
+/* ---------- horizontal gallery: two carousels moving together, opposite directions ---------- */
 export function Gallery() {
-  const ref = useRef(null),
-    track = useRef(null),
-    bar = useRef(null),
-    count = useRef(null),
-    chapName = useRef(null),
-    tabs = useRef(null),
-    goTo = useRef(() => {});
+  const ref = useRef(null), // the pinned panel
+    bar = useRef(null);
 
   useLayoutEffect(() => {
+    const onLoad = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onLoad);
+
     const ctx = gsap.context(() => {
-      const cards = gsap.utils.toArray(".lbg-card", track.current);
-      const marks = gsap.utils.toArray(".lbg-chapter", track.current);
-      const imgs = cards.map((c) => c.querySelector(".lbg-img"));
-      let cardMid = [],
-        markLeft = [],
-        lastChap = -1,
-        lastCount = -1;
+      const pin = ref.current;
+      const rows = gsap.utils.toArray(".lbg-row", pin).map((el, r) => {
+        const track = el.querySelector(".lbg-track");
+        const cards = gsap.utils.toArray(".lbg-card", track);
+        return {
+          toLeft: r % 2 === 0, // 1st carousel slides left, 2nd slides right
+          track,
+          cards,
+          imgs: cards.map((c) => c.querySelector(".lbg-img")),
+          count: el.querySelector(".lbg-row-count b"),
+          mids: [],
+          lastCount: -1,
+        };
+      });
+
+      const widthOf = (row) =>
+        Math.max(0, row.track.scrollWidth - window.innerWidth);
 
       const measure = () => {
-        cardMid = cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
-        markLeft = marks.map((c) => c.offsetLeft);
+        rows.forEach((row) => {
+          row.mids = row.cards.map((c) => c.offsetLeft + c.offsetWidth / 2);
+        });
       };
-      const dist = () =>
-        Math.max(0, track.current.scrollWidth - window.innerWidth);
 
       const update = (progress) => {
         const vw = window.innerWidth;
-        const moved = progress * dist(); // how far the track has slid
-
         bar.current.style.transform = `scaleX(${progress})`;
 
-        // counter (only touch the page when the number really changes)
-        const centre = moved + vw * (0.5 + 0.5 * progress); // reaches the last card at the end
-        let n = 0;
-        while (n < cardMid.length && cardMid[n] <= centre) n++;
-        n = Math.max(1, n);
-        if (n !== lastCount) {
-          lastCount = n;
-          count.current.textContent = wpad(n);
-        }
+        rows.forEach((row) => {
+          const dist = widthOf(row);
+          // both rows use the same scroll progress, in opposite directions
+          const slid = (row.toLeft ? progress : 1 - progress) * dist;
+          row.track.style.transform = `translate3d(${(-slid).toFixed(1)}px,0,0)`;
 
-        // chapter name + active tab
-        let ci = 0;
-        markLeft.forEach((x, i) => {
-          if (x <= centre) ci = i;
+          // counter for this row (only touch the DOM when the number changes)
+          const centre = slid + vw / 2;
+          let n = 0;
+          while (n < row.mids.length && row.mids[n] <= centre) n++;
+          n = Math.max(1, n);
+          if (n !== row.lastCount) {
+            row.lastCount = n;
+            row.count.textContent = wpad(n);
+          }
+
+          // gentle parallax inside visible photos
+          for (let i = 0; i < row.imgs.length; i++) {
+            const k = (row.mids[i] - slid - vw / 2) / vw;
+            if (k < -1.3 || k > 1.3) continue;
+            row.imgs[i].style.transform =
+              `translate3d(${(-k * 24).toFixed(1)}px,0,0) scale(1.1)`;
+          }
         });
-        if (ci !== lastChap) {
-          lastChap = ci;
-          chapName.current.textContent = WORK_CHAPTERS[ci].name;
-          tabs.current
-            .querySelectorAll("button")
-            .forEach((b, i) => b.classList.toggle("on", i === ci));
-        }
-
-        // gentle parallax inside each visible photo, in exact step with the track
-        for (let i = 0; i < imgs.length; i++) {
-          const d = (cardMid[i] - moved - vw / 2) / vw; // -1 … 1 across the screen
-          if (d < -1.3 || d > 1.3) continue; // off screen: skip
-          imgs[i].style.transform =
-            `translate3d(${(-d * 24).toFixed(1)}px,0,0) scale(1.1)`;
-        }
       };
 
-      gsap.set(track.current, { force3D: true });
-      const tw = gsap.to(track.current, {
-        x: () => -dist(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: ref.current,
-          start: "top top",
-          end: () => "+=" + dist() * GALLERY_SPEED,
-          pin: true,
-          scrub: true, // follows Lenis directly (no extra lag = no shaking)
-          invalidateOnRefresh: true,
-          onRefresh: (self) => {
-            measure();
-            update(self.progress);
-          },
-          onUpdate: (self) => update(self.progress),
+      ScrollTrigger.create({
+        trigger: pin,
+        start: "top top",
+        end: () => "+=" + Math.max(1, ...rows.map(widthOf)) * GALLERY_SPEED,
+        pin: true,
+        scrub: true, // follows Lenis directly (no extra lag)
+        invalidateOnRefresh: true,
+        onRefresh: (self) => {
+          measure();
+          update(self.progress);
         },
+        onUpdate: (self) => update(self.progress),
       });
+
       measure();
       update(0);
-
-      // clicking "Construction" / "Interiors" scrolls to that chapter
-      goTo.current = (i) => {
-        const st = tw.scrollTrigger;
-        const pad =
-          parseFloat(getComputedStyle(track.current).paddingLeft) || 0;
-        const top =
-          st.start + Math.max(0, markLeft[i] - pad) * GALLERY_SPEED + 2;
-        window.scrollTo({ top: Math.min(top, st.end), behavior: "smooth" });
-      };
-
-      // re-measure once all photos have loaded (sizes can shift slightly)
-      const onLoad = () => ScrollTrigger.refresh();
-      window.addEventListener("load", onLoad);
-      return () => window.removeEventListener("load", onLoad);
     }, ref);
-    return () => ctx.revert();
+
+    return () => {
+      window.removeEventListener("load", onLoad);
+      ctx.revert();
+    };
   }, []);
 
   let n = 0;
   return (
-    <section id="gallery" className="lbg" ref={ref}>
+    <section id="gallery" className="lbg">
       <div className="lbg-head">
         <div className="lbg-eyebrow">Our Work</div>
-        <Heading a="A look at what" b="we've built." />
+        <Heading a="SPACES WE HAVE" b="BROUGHT TO LIFE" />
         <div className="lbg-intro" data-reveal>
-          <p className="lbg-lead">
-            Every project tells a story of planning, coordination and execution.
-          </p>
+          <p className="lbg-lead">SPACES WE HAVE BROUGHT TO LIFE</p>
           <p>
-            Explore a selection of our previous projects, showcasing our
-            experience across residential, commercial and corporate spaces. Each
-            project reflects our approach to design, construction and execution,
-            from the initial stages of development to the finer details of
-            completion. These works represent the range of spaces we have been
-            involved in and the standards we strive to maintain with every
-            project.
+            Every project tells a story of an idea brought to life. From
+            thoughtfully designed homes to carefully executed commercial and
+            interior spaces, our work reflects the way we approach every project
+            — with attention to detail, quality craftsmanship and a clear
+            understanding of our clients' needs. Explore a selection of our
+            completed projects, each shaped by its own vision, requirements and
+            design approach. From the initial groundwork to the finishing
+            details, these spaces represent our commitment to creating places
+            that are functional, well-crafted and built to stand the test of
+            time.
           </p>
         </div>
       </div>
 
-      <div className="lbg-track" ref={track}>
-        {WORK_CHAPTERS.flatMap((ch) => {
-          const items = WORKS.filter((p) => p.chapter === ch.key);
-          return [
-            <div className="lbg-chapter" key={"ch-" + ch.key}>
-              <span className="lbg-chapter-no">{ch.no}</span>
-              <h5>{ch.name}</h5>
-              <p>{ch.note}</p>
-              <small>{items.length} photos</small>
-            </div>,
-            ...items.map((p) => {
-              n += 1;
-              return (
-                <figure
-                  className="lbg-card"
-                  key={p.img}
-                  style={{ "--ar": p.w / p.h }}
-                >
-                  <div className="lbg-frame">
-                    <div
-                      className="lbg-img"
-                      style={{ backgroundImage: `url("${workUrl(p.img)}")` }}
-                      role="img"
-                      aria-label={`${p.title}, ${p.type}`}
-                    />
-                    <span
-                      className={
-                        "lbg-kind" +
-                        (p.kind === "Completed"
-                          ? " done"
-                          : p.kind === "On Site"
-                            ? " site"
-                            : "")
-                      }
-                    >
-                      {p.kind}
-                    </span>
-                  </div>
-                  <figcaption className="lbg-cap">
-                    <span>
-                      <em>{wpad(n)}</em>
-                      {p.type}
-                    </span>
-                    <h6>{p.title}</h6>
-                  </figcaption>
-                </figure>
-              );
-            }),
-          ];
-        })}
-      </div>
+      <div className="lbg-pin" ref={ref}>
+        <div className="lbg-rows">
+          {WORK_CHAPTERS.map((ch) => {
+            const items = WORKS.filter((p) => p.chapter === ch.key);
+            return (
+              <div className="lbg-row" key={ch.key}>
+                <div className="lbg-row-head">
+                  <span className="lbg-row-name">
+                    {ch.no} — {ch.name}
+                  </span>
+                  <span className="lbg-row-count">
+                    <b>01</b> / {wpad(items.length)}
+                  </span>
+                </div>
 
-      <div className="lbg-progress">
-        <div className="lbg-tabs" ref={tabs}>
-          {WORK_CHAPTERS.map((ch, i) => (
-            <button
-              key={ch.key}
-              type="button"
-              className={i === 0 ? "on" : ""}
-              onClick={() => goTo.current(i)}
-            >
-              {ch.name}
-            </button>
-          ))}
+                <div className="lbg-track">
+                  <div className="lbg-chapter">
+                    <span className="lbg-chapter-no">{ch.no}</span>
+                    <h5>{ch.name}</h5>
+                    <p>{ch.note}</p>
+                    <small>{items.length} photos</small>
+                  </div>
+
+                  {items.map((p) => {
+                    n += 1;
+                    return (
+                      <figure
+                        className="lbg-card"
+                        key={p.img}
+                        style={{ "--ar": p.w / p.h }}
+                      >
+                        <div className="lbg-tile">
+                          <div
+                            className="lbg-img"
+                            style={{
+                              backgroundImage: `url("${workUrl(p.img)}")`,
+                            }}
+                            role="img"
+                            aria-label={`${p.title}, ${p.type}`}
+                          />
+                          <span className="lbg-num-pill">{wpad(n)}</span>
+                          <span className="lbg-arrow" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16">
+                              <path
+                                d="M7 17L17 7M9 7h8v8"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.2"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </span>
+                        </div>
+                      </figure>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div className="lbg-count">
-          <b ref={count}>01</b>
-          <div className="lbg-progress-bar">
-            <i ref={bar} />
+
+        <div className="lbg-progress">
+          <div className="lbg-count">
+            <em>Scroll</em>
+            <div className="lbg-progress-bar">
+              <i ref={bar} />
+            </div>
+            <span>{wpad(WORKS.length)} photos</span>
           </div>
-          <span>{wpad(WORKS.length)}</span>
-          <em ref={chapName}>{WORK_CHAPTERS[0].name}</em>
         </div>
       </div>
     </section>
   );
 }
-
 /* ---------- process ---------- */
 const STEPS = [
   ["Consult", "We understand your brief, site and budget."],

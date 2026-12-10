@@ -13,23 +13,23 @@
 }
 .lbp-cards {
   position: relative;
-  padding: 0 4vw 12vh;
+  padding: 0 4vw 6vh;
 }
 .lbp-card {
   position: sticky;
   top: calc(96px + var(--i) * 16px);
   height: calc(100vh - 140px);
-  max-height: 640px;
-  min-height: 440px;
-  margin-bottom: 8vh;
-}
+  max-height: 680px;
+  min-height: 460px;
+  margin-bottom: 38vh;
+} /* scroll distance each card stays fully visible before the next one covers it */
 .lbp-card:last-child {
   margin-bottom: 0;
 }
 .lbp-inner {
   height: 100%;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1fr 1.05fr;
   background: #fbfbf9;
   border: 1px solid var(--g4);
   box-shadow: 0 -14px 40px -24px rgba(40, 40, 38, 0.45);
@@ -42,13 +42,14 @@
 .lbp-photo {
   position: relative;
   overflow: hidden;
+  background: var(--g2);
 }
 .lbp-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
   will-change: transform;
 }
@@ -90,7 +91,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--y);
+  color: var(--g2);
   transform: rotate(-12deg);
 }
 .lbp-stamp b {
@@ -159,10 +160,10 @@
 }
 .lbp-num {
   font-family: var(--serif);
-  font-size: clamp(70px, 8vw, 120px);
+  font-size: clamp(56px, 5.6vw, 92px);
   line-height: 0.85;
   color: var(--g2);
-  margin-top: 10px;
+  margin-top: 0px !important;
   position: relative;
   align-self: flex-start;
 }
@@ -185,17 +186,18 @@
   margin: 14px 0 12px;
 }
 .lbp-content p {
-  font-size: 15px;
+  font-size: 14.5px;
   line-height: 1.65;
   color: var(--g);
-  max-width: 440px;
+  max-width: 580px;
 }
 .lbp-points {
   list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
 }
 .lbp-points li {
   display: flex;
@@ -232,19 +234,32 @@
     min-height: 400px;
   }
   .lbp-num {
-    font-size: 72px;
+    font-size: 54px;
+    margin-top: 0px !important;
+  }
+  .lbp-num::after {
+    height: 10px;
+    bottom: 5px;
   }
   .lbp-content {
-    padding: 3vh 2.6vw;
+    padding: 3vh 2.4vw;
   }
   .lbp-content h3 {
-    font-size: 32px;
-    margin: 8px 0 8px;
+    font-size: 30px;
+    margin: 6px 0 8px;
   }
   .lbp-content p {
-    font-size: 13.5px;
+    font-size: 13px;
+    line-height: 1.55;
   }
   .lbp-points {
+    margin-top: 12px;
+  }
+  .lbp-points li {
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+  .lbp-cta {
     margin-top: 12px;
   }
 }
@@ -255,22 +270,39 @@
     padding: 0 4vw 8vh;
   }
   .lbp-card {
-    top: calc(72px + var(--i) * 10px);
+    position: relative;
+    top: auto;
     height: auto;
     max-height: none;
     min-height: 0;
-    margin-bottom: 6vh;
-  }
+    margin-bottom: 28px;
+  } /* no stacking on phones: every card fully readable */
   .lbp-inner {
+    height: auto;
     grid-template-columns: 1fr;
-    grid-template-rows: 240px auto;
+    grid-template-rows: 230px auto;
+    transform: none !important;
+    overflow: visible;
+  }
+  .lbp-photo {
+    overflow: hidden;
+  }
+  .lbp-photo img {
+    transform: none !important;
   }
   .lbp-content {
     padding: 24px 22px 28px;
   }
   .lbp-num {
-    font-size: 64px;
+    font-size: 56px;
     margin-top: 18px;
+  }
+  .lbp-content h3 {
+    font-size: 30px;
+  }
+  .lbp-content p {
+    font-size: 14.5px;
+    max-width: none;
   }
   .lbp-stamp {
     width: 90px;
@@ -280,5 +312,18 @@
   }
   .lbp-stamp b {
     font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .lbp-inner {
+    grid-template-rows: 200px auto;
+  }
+  .lbp-content {
+    padding: 22px 18px 26px;
+  }
+  .lbp-points li {
+    font-size: 10px;
+    letter-spacing: 0.1em;
   }
 }

@@ -9,7 +9,7 @@
   position: relative;
   background: #f4f3ef;
   color: var(--lbk-ink);
-  padding: 110px 6vw 110px;
+  padding: 40px 6vw 40px;
 }
 .lbk * {
   box-sizing: border-box;
@@ -110,8 +110,8 @@
 .lbk-pane.res::after {
   background: linear-gradient(
     90deg,
-    rgba(20, 20, 18, 0.8) 0%,
-    rgba(20, 20, 18, 0.45) 40%,
+    rgb(20 20 18 / 42%) 0%,
+    rgb(20 20 18 / 51%) 40%,
     transparent 65%
   );
 }
@@ -149,17 +149,19 @@
   transform: translateY(calc(-50% + 12px));
 }
 .lbk-tags {
+  position: relative;
+  bottom: 100px;
   display: flex;
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 36px;
 }
 .lbk-pane.com .lbk-tags {
   justify-content: flex-end;
 }
 .lbk-tags small {
-  font-size: 9.5px;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  text-transform: Capitalize;
   font-weight: 700;
   padding: 6px 10px;
   color: #fff;
@@ -171,15 +173,16 @@
   box-shadow: none;
 }
 .lbk-copy h4 {
-  margin: 0 0 12px;
+  margin: 0 0 34px;
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-weight: 400;
+  font-weight: 500;
   font-size: clamp(28px, 0.4vw, 44px);
   line-height: 1.02;
 }
 .lbk-copy p {
   margin: 0 0 18px;
-  font-size: 14px;
+  font-size: 12px;
+  text-align: justify;
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
 }

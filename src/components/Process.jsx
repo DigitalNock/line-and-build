@@ -64,34 +64,21 @@ export function Process() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
       const cards = gsap.utils.toArray(".lbp-card");
+
       cards.forEach((card, i) => {
         const inner = card.querySelector(".lbp-inner");
         const photo = card.querySelector(".lbp-photo img");
-        // card rises into place
+
+        // card rises into place (all screens)
         gsap.from(inner, {
-          y: 80,
+          y: 60,
           autoAlpha: 0,
           duration: 1,
           ease: "power3.out",
-          scrollTrigger: { trigger: card, start: "top 88%" },
+          scrollTrigger: { trigger: card, start: "top 90%", once: true },
         });
-        // photo drifts slowly (parallax)
-        gsap.fromTo(
-          photo,
-          { yPercent: -6, scale: 1.12 },
-          {
-            yPercent: 6,
-            scale: 1.02,
-            ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
         // checklist ticks in
         gsap.from(card.querySelectorAll(".lbp-points li"), {
           x: -20,
@@ -99,7 +86,7 @@ export function Process() {
           stagger: 0.08,
           duration: 0.6,
           ease: "power2.out",
-          scrollTrigger: { trigger: card, start: "top 60%" },
+          scrollTrigger: { trigger: card.querySelector(".lbp-points"), start: "top 95%", once: true },
         });
         // stamp lands
         const stamp = card.querySelector(".lbp-stamp");
@@ -113,23 +100,9 @@ export function Process() {
               autoAlpha: 1,
               duration: 0.5,
               ease: "back.out(2.2)",
-              scrollTrigger: { trigger: card, start: "top 45%" },
+              scrollTrigger: { trigger: card, start: "top 60%", once: true },
             },
           );
-        // when the NEXT card covers this one: sink back + dim
-        const next = cards[i + 1];
-        if (next) {
-          gsap.to(inner, {
-            scale: 0.95,
-            ease: "none",
-            scrollTrigger: {
-              trigger: next,
-              start: "top bottom",
-              end: "top 20%",
-              scrub: true,
-            },
-          });
-        }
         // progress bar on each card fills up to its step
         gsap.fromTo(
           card.querySelector(".lbp-progress i"),
@@ -137,14 +110,30 @@ export function Process() {
           {
             scaleX: (i + 1) / cards.length,
             ease: "none",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 70%",
-              end: "top 25%",
-              scrub: true,
-            },
+            scrollTrigger: { trigger: card, start: "top 80%", end: "top 30%", scrub: true },
           },
         );
+
+        // desktop only: photo parallax + stacking (previous card sinks back)
+        mm.add("(min-width: 981px)", () => {
+          gsap.fromTo(
+            photo,
+            { yPercent: -6, scale: 1.12 },
+            {
+              yPercent: 6,
+              scale: 1.02,
+              ease: "none",
+              scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true },
+            },
+          );
+          const next = cards[i + 1];
+          if (next)
+            gsap.to(inner, {
+              scale: 0.95,
+              ease: "none",
+              scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true },
+            });
+        });
       });
     }, ref);
     return () => ctx.revert();
