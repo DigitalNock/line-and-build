@@ -15,8 +15,8 @@ import { openConsult } from "./ConsultModal.jsx";
 export const COMPANY = {
   name: "Line And Build",
   tagline: "From Foundation to Finishing Touches",
-  logo: "brand/logo.png", // dark logo for light backgrounds
-  logoLight: "brand/logo.png", // light logo for dark backgrounds
+  logo: "/brand/logo.png", // dark logo for light backgrounds
+  logoLight: "/brand/logo.png", // light logo for dark backgrounds
   architects: [
     { name: "Ar. Mohammed Inayath", phone: "+91 74119 31018" },
     { name: "Ar. Sunil Kumar Rathor", phone: "+91 74111 83117" },
@@ -75,7 +75,7 @@ export const SERVICES = [
   },
 ];
 /* gallery images live in public/gallery/ (file name = title + .png) */
-const WORK_CHAPTERS = [
+export const WORK_CHAPTERS = [
   {
     key: "construction",
     no: "01",
@@ -90,7 +90,7 @@ const WORK_CHAPTERS = [
   },
 ];
 
-const WORKS = [
+export const WORKS = [
   /* ---- CONSTRUCTION ---- */
   {
     img: "work-01.webp",
@@ -305,8 +305,10 @@ const WORKS = [
     chapter: "interiors",
   },
 ];
-const workUrl = (name) => `gallery/${encodeURIComponent(name)}`;
-const wpad = (n) => String(n).padStart(2, "0");
+export function workUrl(img) {
+  return `gallery/${encodeURIComponent(img)}`;
+}
+export const wpad = (n) => String(n).padStart(2, "0");
 const GALLERY_SPEED = 0.8; // lower = the photos move faster while scrolling
 /* ---------- loader (shows real frame-loading progress) ---------- */
 export function Loader({ progress, ready, onDone }) {

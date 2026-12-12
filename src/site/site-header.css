@@ -1,0 +1,110 @@
+/* dropdown inside the existing header nav */
+.hdr .nav-drop {
+  position: relative;
+  display: inline-block;
+}
+.hdr .nav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.hdr .lbn-caret {
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.25s;
+}
+.hdr .nav-drop.open .lbn-caret {
+  transform: rotate(225deg) translateY(-2px);
+}
+.hdr .nav-menu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  min-width: 220px;
+  margin-top: 14px;
+  padding: 8px 0;
+  background: #fff;
+  border-top: 2px solid #efcc18;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+}
+/* invisible bridge so the menu stays open while the pointer moves to it */
+.hdr .nav-menu::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -16px;
+  height: 16px;
+}
+.hdr .nav-drop.open .nav-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.hdr .nav .nav-menu a {
+  display: block;
+  padding: 12px 22px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  white-space: nowrap;
+  color: #3f3f3d;
+}
+.hdr .nav .nav-menu a:hover {
+  background: #f6f5f1;
+  color: #3f3f3d;
+}
+
+/* hidden on the home page until the preloader and hero film are done */
+.hdr {
+  transition:
+    transform 0.4s ease,
+    opacity 0.4s ease,
+    box-shadow 0.3s;
+}
+.hdr.lbn-hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* phones: dropdowns open inside the menu panel */
+@media (max-width: 980px) {
+  .hdr .nav-drop {
+    display: block;
+    width: 100%;
+  }
+  .hdr .nav-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: #f6f5f1;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  .hdr .nav-menu::before {
+    display: none;
+  }
+  .hdr .nav-drop.open .nav-menu {
+    display: flex;
+    transform: none;
+  }
+}

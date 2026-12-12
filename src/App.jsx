@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
@@ -7,7 +8,6 @@ import { About } from "./components/About.jsx";
 import {
   Loader,
   Cursor,
-  Header,
   Marquee,
   Sectors,
   Services,
@@ -21,8 +21,22 @@ import { VideoGallery } from "./components/VideoGallery.jsx";
 import { BrandPartners } from "./components/BrandPartners.jsx";
 import { ConsultModal } from "./components/ConsultModal.jsx";
 import { BackToTop } from "./components/BackToTop.jsx";
+import SiteHeader from "./site/SiteHeader.jsx";
+import ServicePage from "./site/ServicePage.jsx";
+import {
+  ScrollToTop,
+  ProjectsPage,
+  ClientsPage,
+  CareersPage,
+  NotFound,
+} from "./site/InnerPages.jsx";
+import ContactPage from "./site/ContactPage.jsx";
+import AboutPage from "./site/AboutPage.jsx";
 
 export default function App() {
+  const { pathname } = useLocation();
+  const isHome = pathname === "/";
+
   const [loadP, setLoadP] = useState(0);
   const [ready, setReady] = useState(false);
   const [entered, setEntered] = useState(false);
@@ -30,6 +44,9 @@ export default function App() {
   const mobile =
     typeof window !== "undefined" &&
     window.matchMedia("(max-width:980px)").matches;
+
+  // the intro loader only exists on the home page, so only lock scrolling there
+  const locked = isHome && !entered;
 
   /* smooth scrolling (Lenis) synced with GSAP ScrollTrigger */
   useEffect(() => {
@@ -48,9 +65,9 @@ export default function App() {
 
   useEffect(() => {
     if (lenisRef.current)
-      entered ? lenisRef.current.start() : lenisRef.current.stop();
-    document.body.style.overflow = entered ? "" : "hidden";
-  }, [entered]);
+      locked ? lenisRef.current.stop() : lenisRef.current.start();
+    document.body.style.overflow = locked ? "hidden" : "";
+  }, [locked]);
 
   /* generic reveals: split headings + fade-up blocks */
   useLayoutEffect(() => {
@@ -89,9 +106,9 @@ export default function App() {
     return () => ctx.revert();
   }, [ready]);
 
-  /* hero entrance once the loader lifts */
+  /* hero entrance once the loader lifts (home page only) */
   useEffect(() => {
-    if (!entered) return;
+    if (!entered || !isHome) return;
     gsap.fromTo(
       ".panel.hero .w",
       { yPercent: 115 },
@@ -110,20 +127,25 @@ export default function App() {
       },
     );
     gsap.fromTo(
-      ".rail, .hdr",
+      ".rail",
       { autoAlpha: 0 },
       { autoAlpha: 1, duration: 1.2, delay: 0.6 },
     );
-  }, [entered]);
+  }, [entered, isHome]);
 
   const onNav = (hash) => {
+    if (hash === "#top") {
+      if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.6 });
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const el = document.querySelector(hash);
     if (!el) return;
-    if (lenisRef.current)
-      lenisRef.current.scrollTo(hash === "#top" ? 0 : el, { duration: 1.6 });
+    if (lenisRef.current) lenisRef.current.scrollTo(el, { duration: 1.6 });
     else el.scrollIntoView({ behavior: "smooth" });
   };
 
+  /* in-page links (href="#...") on the home page */
   useEffect(() => {
     const h = (e) => {
       const a = e.target.closest && e.target.closest('a[href^="#"]');
@@ -138,15 +160,57 @@ export default function App() {
   return (
     <>
       <Cursor />
+      <ScrollToTop />
+      <SiteHeader loaderDone={entered} />
+
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Home
+              loadP={loadP}
+              ready={ready}
+              setEntered={setEntered}
+              setLoadP={setLoadP}
+              setReady={setReady}
+              mobile={mobile}
+              onNav={onNav}
+            />
+          }
+        />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/services/:slug" element={<ServicePage />} />
+        <Route
+          path="/projects/completed"
+          element={<ProjectsPage status="completed" />}
+        />
+        <Route
+          path="/projects/ongoing"
+          element={<ProjectsPage status="ongoing" />}
+        />
+        <Route path="/clients" element={<ClientsPage />} />
+        <Route path="/careers" element={<CareersPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+
+      <ConsultModal lenisRef={lenisRef} company={COMPANY} />
+    </>
+  );
+}
+
+function Home({ loadP, ready, setEntered, setLoadP, setReady, mobile, onNav }) {
+  return (
+    <>
       <Loader progress={loadP} ready={ready} onDone={() => setEntered(true)} />
-      <Header onNav={onNav} />
       <SequenceStory
         mobile={mobile}
         onProgress={setLoadP}
         onReady={() => setReady(true)}
       />
-      <About />
       <Marquee />
+      <About />
+
       <Sectors />
       <Services />
       <Gallery />
@@ -156,7 +220,6 @@ export default function App() {
       <Contact />
       <Footer onNav={onNav} />
       <BackToTop onNav={onNav} />
-      <ConsultModal lenisRef={lenisRef} company={COMPANY} />
     </>
   );
 }

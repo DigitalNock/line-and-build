@@ -1373,3 +1373,10 @@ section.pad {
     letter-spacing: 0.03em;
   }
 }
+
+.lb-footer .foot-logo {
+  display: block;
+  height: 56px;
+  width: auto;
+  margin-bottom: 18px;
+}

@@ -1,0 +1,446 @@
+.ip {
+  color: #3f3f3d;
+  background: #f3f2ee;
+  font-family: Manrope, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+.ip-wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* hero */
+.ip-hero {
+  position: relative;
+  min-height: 45vh;
+  padding: 120px 6vw 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background-color: #3f3f3d;
+  background-size: cover;
+  background-position: center;
+  color: #f3f2ee;
+}
+.ip-hero h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  margin: 0 0 18px;
+}
+.ip-hero p {
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #d9d9d4;
+  margin: 0;
+}
+.ip-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #efcc18;
+  margin-bottom: 18px;
+}
+.ip-eyebrow::before {
+  content: "";
+  width: 34px;
+  height: 3px;
+  background: #efcc18;
+}
+.ip-crumbs {
+  position: absolute;
+  top: 112px;
+  left: 6vw;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b9b9b4;
+}
+.ip-crumbs a {
+  color: #e9e9e5;
+  text-decoration: none;
+}
+
+/* sections */
+.ip-section {
+  padding: 96px 6vw;
+}
+.ip-alt {
+  background: #e9e8e3;
+}
+.ip-dark {
+  background: #3f3f3d;
+  color: #f3f2ee;
+}
+.ip-st {
+  margin: 0 0 40px;
+}
+.ip-st small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #585856;
+  margin-bottom: 12px;
+}
+.ip-dark .ip-st small {
+  color: #efcc18;
+}
+.ip-st h2 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 50px);
+  line-height: 1.05;
+}
+.ip-body {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #4f4f4c;
+}
+.ip-split {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 6vw;
+  align-items: start;
+}
+.ip-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid #c9c8c2;
+}
+.ip-points li {
+  position: relative;
+  padding: 18px 0 18px 28px;
+  border-bottom: 1px solid #c9c8c2;
+  font-size: 15px;
+}
+.ip-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 12px;
+  height: 2px;
+  background: #efcc18;
+}
+
+/* cards */
+.ip-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+.ip-card {
+  background: #fff;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #e2e1db;
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.ip-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px -22px rgba(0, 0, 0, 0.35);
+}
+.ip-card h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 26px;
+}
+.ip-card p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #5b5b58;
+}
+.ip-card-no {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #3f3f3d;
+  background: #efcc18;
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+.ip-dark .ip-card {
+  background: #4a4a47;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #f3f2ee;
+}
+.ip-dark .ip-card p {
+  color: #c9c9c4;
+}
+
+/* links and buttons */
+.ip-link {
+  display: inline-block;
+  margin-top: 28px;
+  padding-bottom: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3f3f3d;
+  text-decoration: none;
+  border-bottom: 2px solid #efcc18;
+}
+.ip-btn {
+  display: inline-block;
+  padding: 14px 24px;
+  background: #efcc18;
+  color: #3f3f3d;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* projects */
+.ip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.ip-proj {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #e2e1db;
+}
+.ip-proj-img {
+  height: 240px;
+  background-color: #ccc;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s;
+}
+.ip-proj:hover .ip-proj-img {
+  transform: scale(1.04);
+}
+.ip-tag {
+  display: block;
+  padding: 16px 18px 0;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #585856;
+}
+.ip-proj h3 {
+  margin: 6px 18px 18px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 22px;
+}
+.ip-empty {
+  font-size: 16px;
+  color: #585856;
+}
+.ip-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.ip-tabs a {
+  padding: 10px 18px;
+  border: 1px solid #3f3f3d;
+  color: #3f3f3d;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ip-tabs a.on {
+  background: #3f3f3d;
+  color: #f3f2ee;
+}
+
+/* careers */
+.ip-roles {
+  display: grid;
+  gap: 14px;
+}
+.ip-role {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: #fff;
+  padding: 26px 28px;
+  border-radius: 14px;
+  border: 1px solid #e2e1db;
+}
+.ip-role h3 {
+  margin: 0 0 4px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 500;
+  font-size: 26px;
+}
+.ip-role p {
+  margin: 0;
+  font-size: 14px;
+  color: #5b5b58;
+}
+
+/* contact */
+.ip-contact {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 6vw;
+  align-items: start;
+}
+.ip-info p {
+  margin: 0 0 14px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #4f4f4c;
+}
+.ip-info a {
+  color: #3f3f3d;
+}
+.ip-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
+  background: #fff;
+  padding: 36px;
+  border-radius: 18px;
+  border: 1px solid #e2e1db;
+}
+.ip-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #585856;
+}
+.ip-form label.full {
+  grid-column: 1 / -1;
+}
+.ip-form input,
+.ip-form select,
+.ip-form textarea {
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 12px 14px;
+  border: 1px solid #cfcec8;
+  border-radius: 8px;
+  background: #fbfbf9;
+  color: #3f3f3d;
+}
+.ip-form input:focus,
+.ip-form select:focus,
+.ip-form textarea:focus {
+  outline: 2px solid #efcc18;
+  outline-offset: 0;
+}
+.ip-form .ip-btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+.ip-sent {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-weight: 600;
+  color: #3f3f3d;
+}
+
+/* CTA band and footer */
+.ip-cta {
+  padding: 90px 6vw;
+  text-align: center;
+  background: #3f3f3d;
+  color: #f3f2ee;
+}
+.ip-cta h2 {
+  margin: 0 0 28px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(34px, 4vw, 56px);
+}
+.ip-footer {
+  padding: 64px 6vw 28px;
+  background: #3f3f3d;
+  color: #c9c9c4;
+}
+.ip-foot {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  gap: 32px;
+}
+.ip-foot strong {
+  display: block;
+  margin-bottom: 8px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: #f3f2ee;
+}
+.ip-foot p,
+.ip-foot a {
+  display: block;
+  margin: 0 0 6px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #c9c9c4;
+  text-decoration: none;
+}
+.ip-foot a:hover {
+  color: #efcc18;
+}
+.ip-copy {
+  margin: 48px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: #8f8f8a;
+}
+
+@media (max-width: 900px) {
+  .ip-hero {
+    padding-top: 130px;
+  }
+  .ip-section {
+    padding: 72px 6vw;
+  }
+  .ip-split,
+  .ip-contact,
+  .ip-foot {
+    grid-template-columns: 1fr;
+  }
+  .ip-form {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+  .ip-role {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
