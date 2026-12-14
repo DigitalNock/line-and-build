@@ -268,6 +268,7 @@ section.pad {
   font-size: clamp(34px, 3.4vw, 54px);
   line-height: 1;
   margin: 8px 0 0;
+  color: #fff;
 }
 .lb-svc-more {
   display: grid;
@@ -306,6 +307,7 @@ section.pad {
   font-weight: 600;
   padding: 7px 12px;
   border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
 }
 .lb-svc-more li::before {
   content: "";
@@ -1379,4 +1381,10 @@ section.pad {
   height: 56px;
   width: auto;
   margin-bottom: 18px;
+}
+
+/* service cards link to their own pages */
+a.lb-svc {
+  text-decoration: none;
+  color: inherit;
 }

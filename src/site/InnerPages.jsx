@@ -9,7 +9,41 @@ import {
 } from "../components/Sections.jsx";
 import { BackToTop } from "../components/BackToTop.jsx";
 import "./inner-pages.css";
+import { BrandPartners } from "../components/BrandPartners.jsx";
 
+/* Hero banners. Only pages listed here show an image. */
+export const HERO_IMAGES = {
+  clients: "/about/clients-hero-banner.png",
+  careers: "/about/careers-hero-banner.png",
+  contact: "/about/contact-hero-banner.png",
+  projects: "/project/photo-1.png",
+  about: "/about/About-hero-banner.png",
+};
+/* Project photos for the projects pages. type = "construction" or "interiors". */
+export const PROJECT_PHOTOS = {
+  completed: [
+    { src: "/project/Completed/photo-1.png", type: "construction" },
+    { src: "/project/Completed/photo-2.png", type: "construction" },
+    { src: "/project/Completed/photo-3.png", type: "construction" },
+    { src: "/project/Completed/photo-4.png", type: "interiors" },
+    { src: "/project/Completed/photo-5.png", type: "interiors" },
+    { src: "/project/Completed/photo-6.png", type: "interiors" },
+  ],
+  ongoing: [
+    { src: "/project/ongoing/photo-1.png", type: "construction" },
+    { src: "/project/ongoing/photo-2.png", type: "construction" },
+    { src: "/project/ongoing/photo-3.png", type: "construction" },
+    { src: "/project/ongoing/photo-4.png", type: "construction" },
+    { src: "/project/ongoing/photo-5.png", type: "construction" },
+    { src: "/project/ongoing/photo-6.png", type: "construction" },
+  ],
+};
+
+/* The filter tabs shown above the photos */
+const PROJECT_TABS = [
+  { key: "construction", label: "Construction" },
+  { key: "interiors", label: "Interiors" },
+];
 /* Jumps to the top of the page whenever the route changes */
 export function ScrollToTop() {
   const { pathname } = useLocation();
@@ -21,14 +55,14 @@ export function ScrollToTop() {
 
 /* ---------- shared pieces ---------- */
 
-function PageHero({ eyebrow, title, text, image, crumbs = [] }) {
+export function PageHero({ eyebrow, title, text, image, crumbs }) {
   return (
     <section
       className="ip-hero"
       style={
         image
           ? {
-              backgroundImage: `linear-gradient(rgba(30,30,28,.72), rgba(30,30,28,.92)), url("${image}")`,
+              backgroundImage: `linear-gradient(rgb(30 30 28 / 0%), rgba(30, 30, 28, 0.43)),  url("${image}")`,
             }
           : undefined
       }
@@ -201,12 +235,17 @@ export function ServicePage() {
 }
 
 /* ---------- projects: completed and ongoing ---------- */
-
 export function ProjectsPage({ status }) {
   const ongoing = status === "ongoing";
-  const items = WORKS.filter((p) =>
-    ongoing ? p.kind === "On Site" : p.kind === "Completed",
-  );
+  const [tab, setTab] = useState("construction");
+
+  // go back to the Construction tab when switching between completed and ongoing
+  useEffect(() => {
+    setTab("construction");
+  }, [status]);
+
+  const list = PROJECT_PHOTOS[ongoing ? "ongoing" : "completed"];
+  const photos = list.filter((p) => p.type === tab);
 
   return (
     <main className="ip">
@@ -218,20 +257,42 @@ export function ProjectsPage({ status }) {
             ? "Projects currently under construction."
             : "A selection of projects we have completed."
         }
-        image="/gallery/work-05.webp"
+        image={HERO_IMAGES.projects}
         crumbs={["Projects", ongoing ? "Ongoing" : "Completed"]}
       />
 
       <section className="ip-section">
         <div className="ip-wrap">
-          <ProjectGrid
-            items={items}
-            empty={
-              ongoing
-                ? "No ongoing projects to show yet."
-                : "No completed projects to show yet."
-            }
-          />
+          <div className="ip-ptabs" role="tablist" aria-label="Project type">
+            {PROJECT_TABS.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                role="tab"
+                aria-selected={tab === t.key}
+                className={"ip-ptab" + (tab === t.key ? " on" : "")}
+                onClick={() => setTab(t.key)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          {photos.length ? (
+            <div className="ip-photo-grid">
+              {photos.map((p, i) => (
+                <figure key={p.src} className="ip-photo">
+                  <img
+                    src={p.src}
+                    alt={`${ongoing ? "Ongoing" : "Completed"} ${tab} project ${i + 1}`}
+                    loading="lazy"
+                  />
+                </figure>
+              ))}
+            </div>
+          ) : (
+            <p className="ip-empty">No {tab} photos yet.</p>
+          )}
         </div>
       </section>
 
@@ -249,26 +310,11 @@ export function ClientsPage() {
         eyebrow="Clients"
         title="Clients we build for"
         text="The homeowners, businesses and teams we have worked with."
+        image={HERO_IMAGES.clients}
         crumbs={["Clients"]}
       />
-      <section className="ip-section">
-        <div className="ip-wrap">
-          <SectionTitle eyebrow="Our clients" title="Who we work with" />
-          <div className="ip-cards">
-            {CLIENTS.map((c, i) => (
-              <article className="ip-card" key={i}>
-                <span className="ip-card-no">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3>{c.name}</h3>
-                <p>
-                  {c.sector} · {c.service}
-                </p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+
+      <BrandPartners />
 
       <SiteFooter />
     </main>
@@ -284,31 +330,42 @@ export function CareersPage() {
         eyebrow="Careers"
         title="Build your career with us"
         text="Join a team that designs, builds and finishes spaces across Bengaluru."
+        image={HERO_IMAGES.careers}
         crumbs={["Careers"]}
       />
+
       <section className="ip-section">
         <div className="ip-wrap">
-          <SectionTitle eyebrow="Open roles" title="Current openings" />
-          <div className="ip-roles">
-            {ROLES.map((r) => (
-              <article className="ip-role" key={r.title}>
-                <div>
-                  <h3>{r.title}</h3>
-                  <p>
-                    {r.type} · {r.location}
-                  </p>
-                </div>
-                <a
-                  className="ip-btn"
-                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
-                    "Application: " + r.title,
-                  )}`}
-                >
-                  Apply
-                </a>
-              </article>
-            ))}
-          </div>
+          <SectionTitle
+            eyebrow="About working here"
+            title="Careers at Line And Build"
+          />
+          <p className="ip-body">
+            Line And Build believes the right environment and the right
+            opportunities help people do their best work. Our team across
+            architecture, construction and interiors learns from every project,
+            takes ownership of its part, and grows with the studio.
+          </p>
+          <p className="ip-body">
+            Our success is driven by our people. We are always looking for
+            architects, engineers, designers and site professionals who want a
+            challenging career, enjoy solving real problems on real sites, and
+            care about quality from the first drawing to the final finishing
+            touch.
+          </p>
+          <p className="ip-body">
+            We value ideas, teamwork, personal safety and clear communication
+            with our clients. Our culture is customer-focused, honest about
+            progress and costs, and respectful of everyone on site and in the
+            studio.
+          </p>
+          <p className="ip-body">
+            If you want to be part of this team, send your resume to{" "}
+            <a className="ip-link" href={`mailto:${COMPANY.email}`}>
+              {COMPANY.email}
+            </a>
+            .
+          </p>
         </div>
       </section>
 

@@ -8,18 +8,16 @@
   max-width: 1240px;
   margin: 0 auto;
 }
-
-/* hero */
 .ip-hero {
   position: relative;
-  min-height: 45vh;
+  min-height: 38vh;
   padding: 120px 6vw 40px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  /* justify-content: flex-end; */
   background-color: #3f3f3d;
-  background-size: cover;
-  background-position: center;
+  /* background-size: cover; */
+  background-repeat: no-repeat;
   color: #f3f2ee;
 }
 .ip-hero h1 {
@@ -55,7 +53,7 @@
 }
 .ip-crumbs {
   position: absolute;
-  top: 112px;
+  top: 100px;
   left: 6vw;
   font-size: 11px;
   letter-spacing: 0.14em;
@@ -443,4 +441,70 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* project photos: images only */
+.ip-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.ip-photo {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 6px;
+  aspect-ratio: 4 / 3;
+  background: #e8e6df;
+}
+.ip-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ip-photo:hover img {
+  transform: scale(1.04);
+}
+@media (max-width: 900px) {
+  .ip-photo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .ip-photo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* project filter tabs */
+.ip-ptabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.ip-ptab {
+  padding: 14px 26px;
+  border: 1px solid #3f3f3d;
+  background: transparent;
+  color: #3f3f3d;
+  font:
+    600 12px/1 "Manrope",
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.ip-ptab:hover {
+  background: #3f3f3d;
+  color: #fff;
+}
+.ip-ptab.on {
+  background: #efcc18;
+  border-color: #efcc18;
+  color: #3f3f3d;
 }

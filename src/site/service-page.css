@@ -4,15 +4,15 @@
   font-family: "Manrope", sans-serif;
 }
 
-/* hero */
 .sp-hero {
-  min-height: 32vh;
-  padding: 150px 6vw 90px;
+  min-height: 42vh;
+  padding: 150px 6vw 20px;
   display: flex;
   flex-direction: column;
   color: #fff;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 .sp-crumbs {
   margin-bottom: auto;

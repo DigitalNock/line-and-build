@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { COMPANY, Footer } from "../components/Sections.jsx";
 import { BackToTop } from "../components/BackToTop.jsx";
 import { openConsult } from "../components/ConsultModal.jsx";
+import { HERO_IMAGES } from "./InnerPages.jsx";
 import "./contact-page.css";
 
 const NEEDS = ["Architecture", "Construction", "Interiors", "Other"];
@@ -106,14 +107,16 @@ export default function ContactPage() {
 
   return (
     <main className="ct">
-      <section className="ct-hero">
+      <section
+        className="ct-hero"
+        style={{
+          backgroundImage: `linear-gradient(rgb(30 30 28 / 0%), rgba(30, 30, 28, 0.92)), url("${HERO_IMAGES.contact}")`,
+        }}
+      >
         <nav className="ct-crumbs">
           <Link to="/">Home</Link> <span>/</span> <span>Contact</span>
         </nav>
         <p className="ct-eyebrow">Get in touch</p>
-        <h1>
-          Let's build <em>together.</em>
-        </h1>
       </section>
 
       <section className="ct-info">
@@ -232,14 +235,6 @@ export default function ContactPage() {
               <a href={`tel:+${digits}`}>{COMPANY.phone}</a>
               <br />
               <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
-              <br />
-              <a
-                href={`https://${COMPANY.web.replace(/^https?:\/\//, "")}`}
-                target="_blank"
-                rel="noreferrer"
-              >
-                {COMPANY.web}
-              </a>
             </p>
             <a
               className="ct-dir"

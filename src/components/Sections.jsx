@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Heading } from "./Words.jsx";
 import { frameUrl } from "./SequenceStory.jsx";
@@ -813,13 +814,13 @@ export function Services() {
       </div>
       <div className="lb-svcs">
         {SERVICES.map((s, i) => (
-          <article
+          <Link
             key={s.key}
+            to={`/services/${s.key}`}
             className={"lb-svc" + (i === active ? " on" : "")}
             onMouseEnter={() => setActive(i)}
             onClick={() => setActive(i)}
             onFocus={() => setActive(i)}
-            tabIndex={0}
           >
             <div
               className={"lb-svc-img " + (s.imgClass || "")}
@@ -843,13 +844,13 @@ export function Services() {
                       <li key={it}>{it}</li>
                     ))}
                   </ul>
-                  <a href="#contact" className="lb-svc-cta">
+                  <span className="lb-svc-cta">
                     Enquire about {s.title.toLowerCase()} →
-                  </a>
+                  </span>
                 </div>
               </div>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </section>

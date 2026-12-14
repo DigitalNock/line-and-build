@@ -19,8 +19,17 @@ export const SERVICE_PAGES = [
     lead: "Designs that start with how you live, work and build.",
     heading: "Design for the site, the budget and the people who use it.",
     intro:
-      "From the first sketch to approved drawings, our architects design homes, workplaces and commercial buildings that suit the site and the way the space will be used.",
-    image: "/gallery/work-01.webp",
+      "From the first sketch to approved drawings, our architects design homes, workplaces and commercial buildings around the way the space will actually be used. We start by studying the plot, its orientation, the local building rules and your budget, then develop concepts, 3D visualisations and working drawings that the construction team can follow on site. Because our architects work alongside our construction and interior teams, the design stays practical to build and finish, and the decisions made on paper hold up once work begins.",
+    image: "/services/service-architecture/overview-banner.png",
+    innerImage: "/services/service-architecture/hero-banner.png",
+    gallery: [
+      "/services/service-architecture/photo-1.png",
+      "/services/service-architecture/photo-2.png",
+      "/services/service-architecture/photo-3.png",
+      "/services/service-architecture/photo-4.png",
+      "/services/service-architecture/photo-5.png",
+      "/services/service-architecture/photo-6.png",
+    ],
     chapterName: null, // null = show the first few projects
     points: [
       "Concept and space planning",
@@ -41,8 +50,17 @@ export const SERVICE_PAGES = [
     lead: "Residential and commercial construction, built stage by stage.",
     heading: "Built to plan, checked at every stage.",
     intro:
-      "We build homes and commercial spaces from foundation to finish, with a clear schedule, daily site supervision and quality checks at each stage.",
-    image: "/gallery/work-01.webp",
+      "We build homes, villas and commercial spaces from foundation to finishing touches, with one team responsible for the whole job. Every project starts with a clear schedule and regular site supervision, and the quality of each stage is checked before the next one begins, from excavation and structure through masonry, plaster and final fittings. You get one point of contact, transparent progress updates and a structured handover once the building is complete.",
+    image: "/services/service-construction/overview-banner.png",
+    innerImage: "/services/service-construction/hero-banner.png",
+    gallery: [
+      "/services/service-construction/photo-1.png",
+      "/services/service-construction/photo-2.png",
+      "/services/service-construction/photo-3.png",
+      "/services/service-construction/photo-4.png",
+      "/services/service-construction/photo-5.png",
+      "/services/service-construction/photo-6.png",
+    ],
     chapterName: "Construction",
     points: [
       "Foundation and structure",
@@ -63,8 +81,17 @@ export const SERVICE_PAGES = [
     lead: "Residential, commercial and corporate interiors designed around daily use.",
     heading: "Spaces that work as well as they look.",
     intro:
-      "Our interior team plans each room around how it is used, then delivers furniture, joinery, lighting and finishes as one turnkey package.",
-    image: "/gallery/work-01.webp",
+      "Our interior team plans each room around how it is used, whether it is a family home, an office or a retail space. We bring together space planning, custom furniture and joinery, lighting, materials and finishes, so every element is chosen to work with the others. Because the interiors are delivered as one turnkey package, the design you approve is the one that gets built, with one team coordinating the carpentry, electrical and finishing work.",
+    image: "/services/service-interior/overview-banner.png",
+    innerImage: "/services/service-interior/hero-banner.png",
+    gallery: [
+      "/services/service-interior/photo-1.png",
+      "/services/service-interior/photo-2.png",
+      "/services/service-interior/photo-3.png",
+      "/services/service-interior/photo-4.png",
+      "/services/service-interior/photo-5.png",
+      "/services/service-interior/photo-6.png",
+    ],
     chapterName: "Interiors",
     points: [
       "Space planning and layouts",

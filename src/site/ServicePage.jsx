@@ -151,7 +151,7 @@ export default function ServicePage() {
       <section
         className="sp-hero"
         style={{
-          backgroundImage: `linear-gradient(90deg, rgba(63,63,61,0.94) 0%, rgba(63,63,61,0.6) 100%), url("${s.image}")`,
+          backgroundImage: `linear-gradient(90deg, rgb(63 63 61 / 69%) 0%, rgb(63 63 61 / 25%) 100%), url("${s.innerImage}")`,
         }}
       >
         <nav className="sp-crumbs">
@@ -214,16 +214,16 @@ export default function ServicePage() {
             </ul>
           </section>
 
-          {related.length > 0 && (
+          {(s.gallery || []).length > 0 && (
             <section className="sp-block sp-gallery" ref={galleryRef}>
               <h2>Selected work</h2>
               <div className="sp-g-grid">
-                {related.map((w, i) => (
-                  <figure key={i} className="sp-g-item">
+                {s.gallery.map((src, i) => (
+                  <figure key={src} className="sp-g-item">
                     <div className="sp-g-img">
                       <img
-                        src={workUrl(w.img)}
-                        alt={w.title || s.title}
+                        src={src}
+                        alt={`${s.title} project ${i + 1}`}
                         loading="lazy"
                       />
                     </div>
@@ -233,7 +233,7 @@ export default function ServicePage() {
                     <span className="sp-g-arrow" aria-hidden="true">
                       →
                     </span>
-                    <figcaption>{w.title || s.title}</figcaption>
+                    <figcaption>{s.title}</figcaption>
                   </figure>
                 ))}
               </div>
