@@ -1325,6 +1325,44 @@ footer .row nav {
 }
 
 @media (max-width: 980px) {
+  .lb-svc-n {
+    font-family: var(--serif);
+    font-size: 42px;
+    line-height: 1;
+    color: var(--lb-y);
+    padding: 4px !important;
+  }
+  .lb-svc-body h3 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 54px);
+    line-height: 1;
+    margin: 15px 0 0;
+    color: #fff;
+  }
+
+  .lbg-intro .lbg-lead {
+    font-size: 15.5px;
+    color: var(--lbg-text);
+    font-weight: 500;
+    margin-bottom: 0px !important;
+  }
+  .lbk-tags {
+    position: relative;
+    bottom: 0px !important;
+    display: flex;
+    gap: 6px;
+    margin-bottom: 36px;
+  }
+  .lbk-tags small {
+    font-size: 12px !important;
+    letter-spacing: 0.04em !important;
+    text-transform: Capitalize;
+    font-weight: 700;
+    padding: 6px 10px;
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  }
   .cue {
     position: absolute;
     left: 50%;
@@ -1439,7 +1477,7 @@ footer .row nav {
     display: none;
   }
   .pad {
-    padding: 96px 6vw;
+    padding: 10px 6vw;
   }
   .sector {
     min-height: 480px;
