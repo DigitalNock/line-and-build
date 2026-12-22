@@ -1817,3 +1817,9 @@ footer .row nav {
     letter-spacing: 0.08em;
   }
 }
+
+video.story-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

@@ -3,7 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { SequenceStory } from "./components/SequenceStory.jsx";
+import HeroVideo from "./site/HeroVideo.jsx";
 import { About } from "./components/About.jsx";
 import {
   Loader,
@@ -203,10 +203,9 @@ function Home({ loadP, ready, setEntered, setLoadP, setReady, mobile, onNav }) {
   return (
     <>
       <Loader progress={loadP} ready={ready} onDone={() => setEntered(true)} />
-      <SequenceStory
-        mobile={mobile}
-        onProgress={setLoadP}
+      <HeroVideo
         onReady={() => setReady(true)}
+        onProgress={(p) => setLoadP(p)}
       />
       <Marquee />
       <About />

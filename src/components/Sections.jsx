@@ -3,7 +3,6 @@ import gsap from "gsap";
 import { Link } from "react-router-dom";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Heading } from "./Words.jsx";
-import { frameUrl } from "./SequenceStory.jsx";
 import "./sections-brand.css";
 import "./gallery.css";
 import "./contact.css";
