@@ -506,3 +506,76 @@
     /* margin-top: 40px; */
   }
 }
+
+/* ---------- gallery: two static rows (Construction, Interiors) ---------- */
+.lbg-static-rows {
+  display: grid;
+  gap: 88px;
+  padding: 0 5vw 100px;
+}
+.lbg-static .lbg-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(88, 88, 86, 0.22);
+}
+.lbg-static-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 28px;
+  width: 100%;
+}
+.lbg-static .lbg-card {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  flex: none;
+  transform: none;
+}
+.lbg-static .lbg-frame {
+  position: relative;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3; /* same frame for every photo, landscape or portrait */
+  overflow: hidden;
+  background: #2b2b2a;
+}
+.lbg-static .lbg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: none !important;
+}
+/* photos without a kind label leave an empty tag, so hide it */
+.lbg-static .lbg-kind:empty {
+  display: none;
+}
+.lbg-static .lbg-cap {
+  display: block;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(88, 88, 86, 0.22);
+}
+
+@media (max-width: 1000px) {
+  .lbg-static-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .lbg-static-grid {
+    grid-template-columns: 1fr;
+  }
+  .lbg-static-rows {
+    gap: 64px;
+    padding: 0 6vw 80px;
+  }
+}

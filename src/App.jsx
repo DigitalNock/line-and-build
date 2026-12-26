@@ -5,6 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import HeroVideo from "./site/HeroVideo.jsx";
 import { About } from "./components/About.jsx";
+import WhatsAppBadge from "./components/WhatsAppBadge.jsx";
 import {
   Loader,
   Cursor,
@@ -22,7 +23,7 @@ import { BrandPartners } from "./components/BrandPartners.jsx";
 import { ConsultModal } from "./components/ConsultModal.jsx";
 import { BackToTop } from "./components/BackToTop.jsx";
 import SiteHeader from "./site/SiteHeader.jsx";
-import ServicePage from "./site/ServicePage.jsx";
+import { ServicePage } from "./site/InnerPages.jsx";
 import {
   ScrollToTop,
   ProjectsPage,
@@ -219,6 +220,7 @@ function Home({ loadP, ready, setEntered, setLoadP, setReady, mobile, onNav }) {
       <Contact />
       <Footer onNav={onNav} />
       <BackToTop onNav={onNav} />
+      <WhatsAppBadge />
     </>
   );
 }

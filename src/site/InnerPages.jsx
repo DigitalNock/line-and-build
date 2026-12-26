@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { COMPANY, SERVICE_PAGES, CLIENTS, ROLES } from "./siteData.js";
+import { COMPANY, SERVICE_PAGES } from "./siteData.js";
 import {
   WORKS,
   WORK_CHAPTERS,
@@ -8,8 +8,13 @@ import {
   Footer,
 } from "../components/Sections.jsx";
 import { BackToTop } from "../components/BackToTop.jsx";
+import {
+  BRANDS as CLIENT_LOGOS,
+  LOGO_FOLDER,
+} from "../components/BrandPartners.jsx";
 import "./inner-pages.css";
-import { BrandPartners } from "../components/BrandPartners.jsx";
+
+const tel = (n) => "tel:" + n.replace(/\s/g, "");
 
 /* Hero banners. Only pages listed here show an image. */
 export const HERO_IMAGES = {
@@ -19,6 +24,7 @@ export const HERO_IMAGES = {
   projects: "/project/photo-1.png",
   about: "/about/About-hero-banner.png",
 };
+
 /* Project photos for the projects pages. type = "construction" or "interiors". */
 export const PROJECT_PHOTOS = {
   completed: [
@@ -44,6 +50,7 @@ const PROJECT_TABS = [
   { key: "construction", label: "Construction" },
   { key: "interiors", label: "Interiors" },
 ];
+
 /* Jumps to the top of the page whenever the route changes */
 export function ScrollToTop() {
   const { pathname } = useLocation();
@@ -55,14 +62,14 @@ export function ScrollToTop() {
 
 /* ---------- shared pieces ---------- */
 
-export function PageHero({ eyebrow, title, text, image, crumbs }) {
+export function PageHero({ eyebrow, title, text, image, crumbs = [] }) {
   return (
     <section
-      className="ip-hero"
+      className={"ip-hero" + (image ? " ip-hero--img" : "")}
       style={
         image
           ? {
-              backgroundImage: `linear-gradient(rgb(30 30 28 / 0%), rgba(30, 30, 28, 0.43)),  url("${image}")`,
+              backgroundImage: `linear-gradient(90deg, rgb(63 63 61 / 85%) 0%, rgb(63 63 61 / 45%) 100%), url("${image}")`,
             }
           : undefined
       }
@@ -235,6 +242,7 @@ export function ServicePage() {
 }
 
 /* ---------- projects: completed and ongoing ---------- */
+
 export function ProjectsPage({ status }) {
   const ongoing = status === "ongoing";
   const [tab, setTab] = useState("construction");
@@ -301,7 +309,7 @@ export function ProjectsPage({ status }) {
   );
 }
 
-/* ---------- clients ---------- */
+/* ---------- clients: logo grid only ---------- */
 
 export function ClientsPage() {
   return (
@@ -314,7 +322,20 @@ export function ClientsPage() {
         crumbs={["Clients"]}
       />
 
-      <BrandPartners />
+      <section className="cl">
+        <div className="cl-wrap">
+          <div className="cl-grid">
+            {CLIENT_LOGOS.map((b) => (
+              <figure className="cl-item" key={b.name}>
+                <div className="cl-logo">
+                  <img src={LOGO_FOLDER + b.logo} alt={b.name} loading="lazy" />
+                </div>
+                <figcaption>{b.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <SiteFooter />
     </main>
@@ -334,38 +355,86 @@ export function CareersPage() {
         crumbs={["Careers"]}
       />
 
-      <section className="ip-section">
-        <div className="ip-wrap">
-          <SectionTitle
-            eyebrow="About working here"
-            title="Careers at Line And Build"
-          />
-          <p className="ip-body">
-            Line And Build believes the right environment and the right
-            opportunities help people do their best work. Our team across
-            architecture, construction and interiors learns from every project,
-            takes ownership of its part, and grows with the studio.
-          </p>
-          <p className="ip-body">
-            Our success is driven by our people. We are always looking for
-            architects, engineers, designers and site professionals who want a
-            challenging career, enjoy solving real problems on real sites, and
-            care about quality from the first drawing to the final finishing
-            touch.
-          </p>
-          <p className="ip-body">
-            We value ideas, teamwork, personal safety and clear communication
-            with our clients. Our culture is customer-focused, honest about
-            progress and costs, and respectful of everyone on site and in the
-            studio.
-          </p>
-          <p className="ip-body">
-            If you want to be part of this team, send your resume to{" "}
-            <a className="ip-link" href={`mailto:${COMPANY.email}`}>
-              {COMPANY.email}
-            </a>
-            .
-          </p>
+      <section className="ci">
+        <div className="ci-wrap">
+          <div className="ci-grid">
+            <div className="ci-copy">
+              <SectionTitle
+                eyebrow="About working here"
+                title="Careers at Line And Build"
+              />
+              <p className="ci-body">
+                Line And Build believes the right environment and the right
+                opportunities help people do their best work. Our team across
+                architecture, construction and interiors learns from every
+                project, takes ownership of its part, and grows with the studio.
+              </p>
+              <p className="ci-body">
+                Our success is driven by our people. We are always looking for
+                architects, engineers, designers and site professionals who want
+                a challenging career, enjoy solving real problems on real sites,
+                and care about quality from the first drawing to the final
+                finishing touch.
+              </p>
+              <p className="ci-body">
+                We value ideas, teamwork, personal safety and clear
+                communication with our clients. Our culture is customer-focused,
+                honest about progress and costs, and respectful of everyone on
+                site and in the studio.
+              </p>
+              <p className="ci-body">
+                If you want to be part of this team, send your resume to{" "}
+                <a className="ci-link" href={`mailto:${COMPANY.email}`}>
+                  {COMPANY.email}
+                </a>
+                .
+              </p>
+            </div>
+
+            <aside className="ci-card">
+              <div className="ci-card-bar">
+                <span className="ci-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span>Careers · Inbox</span>
+              </div>
+
+              <div className="ci-mail">
+                <div className="ci-mail-from">
+                  <span className="ci-avatar" aria-hidden="true">
+                    LB
+                  </span>
+                  <div>
+                    <b>Your name</b>
+                    <small>you@example.com</small>
+                  </div>
+                </div>
+
+                <p className="ci-to">
+                  To: <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+                </p>
+                <h3>Application for a role at Line And Build</h3>
+                <p className="ci-hint">
+                  Attach your resume and a short note about the projects you are
+                  most proud of.
+                </p>
+                <a
+                  className="ci-btn"
+                  href={`mailto:${COMPANY.email}?subject=${encodeURIComponent(
+                    "Career application: Line And Build",
+                  )}`}
+                >
+                  Send your resume →
+                </a>
+              </div>
+
+              <div className="ci-foot">
+                Prefer to talk? <a href={tel(COMPANY.phone)}>{COMPANY.phone}</a>
+              </div>
+            </aside>
+          </div>
         </div>
       </section>
 

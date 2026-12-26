@@ -26,9 +26,7 @@ const p2f = (p) => Math.min(LAST, Math.max(0, ((p - P0) / (P1 - P0)) * LAST));
    159 living room · 182 bedroom · 208 kitchen · 232 bathroom · 251 finished building (day) · ~305 façade at night */
 export const STAGES = [
   { n: "Consultation", f: 0 },
-  { n: "Ground Work", f: 30 },
-  { n: "Slab & Frame", f: 43 },
-  { n: "Structure", f: 56 },
+  { n: "Ground Work · Slab & Frame · Structure", f: 30 },
   { n: "Finishes", f: 128 },
   { n: "Interiors", f: 159 },
   { n: "Façade", f: 251 },
@@ -318,6 +316,9 @@ export function SequenceStory({ onProgress, onReady, mobile }) {
           start: "top top",
           end: () => "+=" + window.innerHeight * (mobile ? 11 : 14),
           pin: true,
+          pinType: window.matchMedia("(hover: none)").matches
+            ? "transform"
+            : "fixed",
           scrub: 0.8,
           anticipatePin: 1,
           invalidateOnRefresh: true,

@@ -160,7 +160,7 @@ export default function ServicePage() {
         </nav>
 
         <h1>{s.heading}</h1>
-        <p className="sp-eyebrow">asdgggafdfdsf</p>
+        <p className="sp-eyebrow">{s.eyebrow}</p>
       </section>
 
       <div className="sp-body">

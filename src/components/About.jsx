@@ -59,6 +59,7 @@ const SHOTS = [
   { k: "finishing", label: "Façade, glazing & finishes", lvl: "Façade" },
   { k: "interior", label: "Interiors & finishing touches", lvl: "Interiors" },
 ];
+
 function Reality() {
   return (
     <div className="lab-real">
@@ -103,6 +104,23 @@ export function About() {
     const STAGE_SECONDS = 6; // ⏱ how long each stage (sketch → scan → photo) lasts
     const N = SHOTS.length; // number of stages in the panel
 
+    // wait until every photo and sketch is decoded, so no stage starts with a blank image
+    let tl = null;
+    let onScreen = false;
+    let imagesReady = false;
+    const shotImgs = Array.from(root.current.querySelectorAll(".lab-shot img"));
+    Promise.all(
+      shotImgs.map((img) =>
+        img.decode ? img.decode().catch(() => {}) : Promise.resolve(),
+      ),
+    ).then(() => {
+      imagesReady = true;
+      if (tl) {
+        tl.restart();
+        if (!onScreen) tl.pause();
+      }
+    });
+
     const ctx = gsap.context(() => {
       // starting state
       gsap.set(q(".lab-shot"), { autoAlpha: 0 });
@@ -131,7 +149,7 @@ export function About() {
       const shots = q(".lab-shot"),
         calls = q(".lab-callout"),
         mode = q(".lab-mode")[0];
-      const tl = gsap.timeline({
+      tl = gsap.timeline({
         paused: true,
         repeat: -1,
         onUpdate() {
@@ -153,6 +171,10 @@ export function About() {
             { autoAlpha: 0, duration: 0.03 * k },
             t,
           );
+        // reset this stage's layers, so every loop starts clean
+        tl.set(sk, { autoAlpha: 1, clipPath: "inset(0% 0% 100% 0%)" }, t)
+          .set(ph, { clipPath: "inset(0% 100% 0% 0%)", scale: 1.1 }, t)
+          .set(sc, { left: "0%", autoAlpha: 0 }, t);
         tl.to(fig, { autoAlpha: 1, duration: 0.02 * k }, t)
           .to(
             calls[i],
@@ -184,8 +206,17 @@ export function About() {
               ease: "power1.inOut",
             },
             t + 0.14 * k,
-          ) // photo revealed behind it
-          .to(sk, { autoAlpha: 0, duration: 0.05 * k }, t + 0.25 * k)
+          ) // photo revealed behind the line
+          .to(
+            sk,
+            {
+              clipPath: "inset(0% 0% 0% 100%)",
+              duration: 0.13 * k,
+              ease: "power1.inOut",
+            },
+            t + 0.14 * k,
+          ) // sketch is wiped away with the line, so the photo shows at the same pace
+          .to(sk, { autoAlpha: 0, duration: 0.01 * k }, t + 0.27 * k)
           .to(sc, { autoAlpha: 0, duration: 0.01 * k }, t + 0.27 * k)
           .to(ph, { scale: 1, duration: 1 / N, ease: "none" }, t); // slow push-in
       });
@@ -197,19 +228,17 @@ export function About() {
       );
       tl.duration(STAGE_SECONDS * N);
 
-      // play only while the section is on screen (saves battery / CPU)
+      // play only while the section is on screen, and only once the images are ready
       ScrollTrigger.create({
         trigger: root.current,
         start: "top bottom",
         end: "bottom top",
-        onToggle: (self) => (self.isActive ? tl.play() : tl.pause()),
+        onToggle: (self) => {
+          onScreen = self.isActive;
+          if (self.isActive && imagesReady) tl.play();
+          else tl.pause();
+        },
       });
-      // pause while the visitor hovers the picture
-      const draw = q(".lab-draw")[0];
-      const pause = () => tl.pause(),
-        play = () => tl.play();
-      draw.addEventListener("mouseenter", pause);
-      draw.addEventListener("mouseleave", play);
 
       // stamp lands once
       gsap.to(q(".lab-stamp"), {
@@ -229,11 +258,6 @@ export function About() {
         stagger: 0.05,
         scrollTrigger: { trigger: root.current, start: "top 75%" },
       });
-
-      return () => {
-        draw.removeEventListener("mouseenter", pause);
-        draw.removeEventListener("mouseleave", play);
-      };
     }, root);
     return () => ctx.revert();
   }, []);

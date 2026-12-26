@@ -12,9 +12,9 @@ import "./brand-partners.css";
    so nothing looks broken while you collect the files.
    IMPORTANT: only list brands Line And Build actually uses.
    ===================================================================== */
-const LOGO_FOLDER = "/clinets/";
+export const LOGO_FOLDER = "/clinets/";
 
-const BRANDS = [
+export const BRANDS = [
   { name: "Concorde", logo: "concorde-logo-white.png" },
   { name: "DS Max", logo: "ds-max-logo-white.png" },
   { name: "Prestige", logo: "prestige-group-logo-white.png" },

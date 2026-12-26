@@ -1,19 +1,22 @@
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Words } from "../components/Words.jsx";
 
+gsap.registerPlugin(ScrollTrigger);
+
 /* Hero video: one plain, sharp video that scrubs with scroll.
-   Put the file at:  public/hero/video_3.mp4
-   Style the video in your CSS:
-     video.story-canvas { width: 100%; height: 100%; object-fit: cover; }
+   Desktop file:  public/hero/video_3.mp4
+   Optional phone file (portrait cut): public/hero/video_3_mobile.mp4
+   If the phone file is missing, the desktop file is used instead.
 */
-const VIDEO_SRC = "/hero/video_3.mp4";
+const VIDEO_DESKTOP = "/hero/video_3.mp4";
+const VIDEO_MOBILE = "/hero/video_3_mobile.mp4";
+const MOBILE_MQ = "(max-width: 900px)";
 
 const STAGES = [
   "Consultation",
-  "Ground Work",
-  "Slab & Frame",
-  "Structure",
+  "Ground Work · Slab & Frame · Structure",
   "Finishes",
   "Interiors",
   "Façade",
@@ -85,6 +88,11 @@ export default function HeroVideo({ onReady, onProgress }) {
   const trk = useRef(null);
   const rail = useRef(null);
   const cue = useRef(null);
+
+  // phones and tablets start with the portrait cut (if it exists)
+  const [src] = useState(() =>
+    window.matchMedia(MOBILE_MQ).matches ? VIDEO_MOBILE : VIDEO_DESKTOP,
+  );
 
   useLayoutEffect(() => {
     const video = vid.current;
@@ -192,12 +200,17 @@ export default function HeroVideo({ onReady, onProgress }) {
 
     /* ---- pin the section and drive everything from scroll ---- */
     const gctx = gsap.context(() => {
+      const mobile = window.matchMedia(MOBILE_MQ).matches;
+      const touch = window.matchMedia("(hover: none)").matches;
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: () => "+=" + window.innerHeight * 12,
+          // shorter scroll on phones so the film doesn't feel slow
+          end: () => "+=" + window.innerHeight * (mobile ? 9 : 12),
           pin: true,
+          // transform pinning stops the section jumping when the mobile address bar moves
+          pinType: touch ? "transform" : "fixed",
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
@@ -225,15 +238,46 @@ export default function HeroVideo({ onReady, onProgress }) {
     };
   }, []);
 
+  // jump past the scroll story to the next section
+  const skipHero = () => {
+    const next =
+      document.getElementById("about") || document.getElementById("services");
+    next?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <section className="story gl" ref={wrap} id="top">
+      <button
+        type="button"
+        className="hv-skip"
+        onClick={skipHero}
+        aria-label="Skip the intro and go to About"
+      >
+        Skip intro
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path
+            d="M3 8h9M9 4l4 4-4 4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+        </svg>
+      </button>
+
       <video
         ref={vid}
         className="story-canvas"
-        src={VIDEO_SRC}
+        src={src}
         muted
         playsInline
         preload="auto"
+        aria-hidden="true"
+        onError={(e) => {
+          // portrait file missing: fall back to the desktop file
+          if (e.currentTarget.getAttribute("src") !== VIDEO_DESKTOP) {
+            e.currentTarget.src = VIDEO_DESKTOP;
+          }
+        }}
       />
       <div className="scrim" />
 

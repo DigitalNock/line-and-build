@@ -42,7 +42,6 @@
 .lbp-photo {
   position: relative;
   overflow: hidden;
-  background: var(--g2);
 }
 .lbp-photo img {
   position: absolute;

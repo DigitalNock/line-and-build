@@ -432,7 +432,6 @@ img {
 .contact h3 em {
   font-style: italic;
   color: var(--lb-y);
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 .panel p {
   color: var(--ink2);
@@ -675,16 +674,13 @@ img {
 .story .panel h2,
 .story .hero h1 {
   color: #000;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 
 .story .panel p {
   color: #000;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
 }
 .story .eyebrow {
   color: #d1af09;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 1.35);
 }
 .story .eyebrow::before {
   background: #d1af09;
@@ -1822,4 +1818,154 @@ video.story-canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.hv-skip {
+  position: absolute;
+  right: 7vw;
+  bottom: 60px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1px solid rgba(239, 204, 24, 0.7);
+  background: rgba(63, 63, 61, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font:
+    500 12px/1 Manrope,
+    sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+.hv-skip svg {
+  width: 14px;
+  height: 14px;
+}
+.hv-skip:hover,
+.hv-skip:focus-visible {
+  background: #efcc18;
+  color: #3f3f3d;
+  outline: none;
+}
+@media (max-width: 700px) {
+  .hv-skip {
+    right: 16px;
+    bottom: 96px;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}
+/* ---------- hero video: responsive ---------- */
+
+/* the film fills the screen on every device */
+.story video.story-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* tablets and phones */
+@media (max-width: 900px) {
+  .story {
+    height: 100vh;
+    height: 100svh;
+  }
+  .story .panel,
+  .story .panel.right {
+    left: 6vw !important;
+    right: 6vw !important;
+    max-width: none;
+    text-align: left;
+    bottom: calc(29px + env(safe-area-inset-bottom));
+  }
+  .story .panel h1 {
+    font-size: clamp(2.2rem, 9vw, 3.4rem);
+    line-height: 1.05;
+  }
+  .story .panel h2 {
+    font-size: clamp(1.8rem, 7vw, 2.6rem);
+    line-height: 1.1;
+  }
+  .story .panel p {
+    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+    max-width: 34ch;
+  }
+  .story .scrim {
+    background: linear-gradient(
+      to top,
+      rgba(20, 20, 19, 0.85) 0%,
+      rgba(20, 20, 19, 0.2) 55%,
+      rgba(20, 20, 19, 0.45) 100%
+    ) !important;
+  }
+  .story .meter {
+    left: 6vw;
+    right: 6vw;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+  }
+  .hv-skip {
+    top: 88px;
+    bottom: auto;
+    right: 16px;
+  }
+}
+
+/* phones */
+@media (max-width: 600px) {
+  .story .rail {
+    display: none;
+  }
+  .story .cue {
+    display: none;
+  }
+  .story .panel h1 {
+    font-size: clamp(2rem, 9.5vw, 2.6rem);
+  }
+  .hv-skip {
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+}
+
+/* small phones */
+@media (max-width: 380px) {
+  .story .panel h1 {
+    font-size: 1.9rem;
+  }
+  .story .panel p {
+    font-size: 0.9rem;
+  }
+}
+
+/* phones held sideways */
+@media (max-height: 520px) and (orientation: landscape) {
+  .story .panel {
+    bottom: 90px;
+  }
+  .story .panel h1 {
+    font-size: 2rem;
+  }
+  .story .panel p {
+    display: none;
+  }
+  .story .rail {
+    display: none;
+  }
+}
+
+/* keep the header readable over the film on small screens */
+@media (max-width: 900px) {
+  .story .eyebrow {
+    font-size: 11px;
+  }
+}
+.story .rail .st .lbl {
+  white-space: nowrap;
 }
