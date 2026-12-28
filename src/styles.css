@@ -1969,3 +1969,34 @@ video.story-canvas {
 .story .rail .st .lbl {
   white-space: nowrap;
 }
+
+/* phones: no dark overlay */
+@media (max-width: 900px) {
+  .story .scrim {
+    background: none !important;
+  }
+}
+
+/* video fills the whole screen, no zoom-out or letterbox */
+.story video.story-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+}
+
+/* phones: remove the dark overlay completely */
+@media (max-width: 900px) {
+  .story .scrim,
+  .story .scrim::after,
+  .story .scrim::before {
+    display: none !important;
+  }
+}
+
+/* gallery cards: show the full photo, no zoom */
+.g-card .frame div {
+  transform: none !important;
+}
