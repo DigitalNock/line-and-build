@@ -7,7 +7,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* Hero video: one plain, sharp video that scrubs with scroll.
    Desktop file:  public/hero/video_3.mp4
-   Optional phone file (portrait cut): public/hero/video_3_mobile.mp4
+   Phone file:    public/hero/video_3_mobile.mp4  (must be committed to git)
    If the phone file is missing, the desktop file is used instead.
 */
 const VIDEO_DESKTOP = "/hero/video_3.mp4";
@@ -123,7 +123,11 @@ export default function HeroVideo({ onReady, onProgress }) {
 
     const onMeta = () => {
       duration = video.duration || 0;
-      video.pause();
+      video.muted = true;
+      // iPhone and Android only seek smoothly after the video has played once.
+      // A muted play followed by an immediate pause does that, and nothing is shown.
+      const p = video.play();
+      if (p && p.then) p.then(() => video.pause()).catch(() => {});
     };
     const onData = () => fireReady();
     const onBuffer = () => {
@@ -149,7 +153,7 @@ export default function HeroVideo({ onReady, onProgress }) {
     };
     tick();
 
-    /* ---- text panels: one visible at a time ---- */
+    /* ---- text panels: exactly one visible at a time ---- */
     const panelEls = Array.from(section.querySelectorAll(".panel"));
     const railEls = Array.from(rail.current.children);
     gsap.set(panelEls.slice(1), { autoAlpha: 0 });
@@ -160,22 +164,19 @@ export default function HeroVideo({ onReady, onProgress }) {
         if (i === idx) {
           gsap.fromTo(
             el,
-            { y: 28, autoAlpha: 0 },
+            { y: 24, autoAlpha: 0 },
             {
               y: 0,
               autoAlpha: 1,
-              duration: 0.9,
+              duration: 0.6,
               ease: "power3.out",
               overwrite: true,
             },
           );
-        } else if (i === activeIdx) {
-          gsap.to(el, {
-            autoAlpha: 0,
-            duration: 0.35,
-            ease: "power2.in",
-            overwrite: true,
-          });
+        } else {
+          // hide every other caption at once, so two never sit on top of each other
+          gsap.killTweensOf(el);
+          gsap.set(el, { autoAlpha: 0 });
         }
       });
       activeIdx = idx;
@@ -214,6 +215,8 @@ export default function HeroVideo({ onReady, onProgress }) {
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          // do not recalculate the layout when the phone's address bar shows or hides
+          ignoreMobileResize: true,
         },
         onUpdate() {
           const p = tl.progress();
@@ -270,6 +273,9 @@ export default function HeroVideo({ onReady, onProgress }) {
         src={src}
         muted
         playsInline
+        webkit-playsinline="true"
+        x5-playsinline="true"
+        disablePictureInPicture
         preload="auto"
         aria-hidden="true"
         onError={(e) => {

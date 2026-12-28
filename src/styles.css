@@ -2000,3 +2000,31 @@ video.story-canvas {
 .g-card .frame div {
   transform: none !important;
 }
+/* ===== phone hero: no grey wash, no cream band, no heavy crop ===== */
+@media (max-width: 900px) {
+  .story {
+    height: 100vh;
+    height: 100svh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #1b1a17;
+  }
+  .story .scrim,
+  .story .scrim::before,
+  .story .scrim::after {
+    display: none !important;
+  }
+  .story video.story-canvas {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 35% !important;
+  }
+}
+
+/* drag-to-compare: vertical swipes scroll the page, horizontal drags compare */
+.lbk-frame {
+  touch-action: pan-y;
+}

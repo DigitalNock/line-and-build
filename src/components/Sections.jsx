@@ -8,6 +8,7 @@ import "./gallery.css";
 import "./contact.css";
 import "./whatwebuild.css";
 import { openConsult } from "./ConsultModal.jsx";
+gsap.registerPlugin(ScrollTrigger);
 
 /* =====================================================================
    LINE AND BUILD — company details (edit here, used across the site)
@@ -466,12 +467,12 @@ const SECTORS = [
     service: "Interiors",
     tag: "Corporate",
     title: "Interiors, Thoughtfully Designed",
-    text: "At Line & Build, we believe a well-designed interior should look considered, feel comfortable and work effortlessly. Every space begins with an understanding of its architecture, the people who use it and the way they live or work.From the first concept and space planning to material selection, detailed design and execution, we bring each element together with care. The result is an interior that feels cohesive, functions beautifully and is made for everyday use.",
+    text: "At Line & Build, we believe a well-designed interior should look considered, feel comfortable and work effortlessly. Every space begins with an understanding of its architecture, the people who use it and the way they live or work. From the first concept and space planning to material selection, detailed design and execution, we bring each element together with care. The result is an interior that feels cohesive, functions beautifully and is made for everyday use.",
     list: [
       "Residential interiors",
       "Apartment and villa interiors",
       "Luxury home interiors",
-      "	Modular kitchens and wardrobes",
+      "Modular kitchens and wardrobes",
       "Custom furniture and joinery",
       "Commercial and office interiors",
       "Renovation and remodelling",
@@ -481,7 +482,7 @@ const SECTORS = [
   {
     side: "com",
     img: sectorImg("construction.webp"),
-    service: "construction",
+    service: "Construction",
     tag: "Residential & Commercial",
     title: "Built with Purpose. Delivered with Care.",
     text: "Line & Build undertakes construction projects across residential, commercial and corporate sectors. From independent homes, villas and luxury residences to commercial buildings, corporate offices, institutional spaces and larger developments, we bring planning, coordination and execution together under one process. Our work spans every stage of construction, including site development, foundations, structural and civil works, engineering coordination, and interior and exterior finishes. With close attention to workmanship, quality and project management, we aim to deliver spaces that are built to perform, endure and serve the people who use them.",
