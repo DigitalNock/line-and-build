@@ -402,3 +402,12 @@
     opacity: 0.15;
   }
 }
+
+/* gallery posters: show the full 16:9 frame instead of a cropped square */
+.lbv-thumb {
+  aspect-ratio: 16 / 9 !important;
+}
+.lbv-thumb img {
+  object-fit: cover;
+  background: #1b1a17;
+}

@@ -211,7 +211,7 @@ export default function HeroVideo({ onReady, onProgress }) {
           end: () => "+=" + window.innerHeight * (mobile ? 9 : 12),
           pin: true,
           // transform pinning stops the section jumping when the mobile address bar moves
-          pinType: touch ? "transform" : "fixed",
+          pinType: "fixed",
           scrub: 0.6,
           anticipatePin: 1,
           invalidateOnRefresh: true,

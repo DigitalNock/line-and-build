@@ -58,3 +58,13 @@
     display: none;
   }
 }
+
+/* phones: smaller badge, lifted above the hero buttons */
+@media (max-width: 900px) {
+  .wa-badge {
+    right: 14px;
+    bottom: 96px;
+    width: 46px;
+    height: 46px;
+  }
+}
