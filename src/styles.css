@@ -2028,3 +2028,11 @@ video.story-canvas {
 .lbk-frame {
   touch-action: pan-y;
 }
+/* hero fills the screen as the address bar shows and hides */
+@media (max-width: 900px) {
+  .story {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
+  }
+}
