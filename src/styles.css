@@ -2036,3 +2036,21 @@ video.story-canvas {
     min-height: 100dvh;
   }
 }
+
+/* phones: stop the scroll-driven video from shaking */
+@media (max-width: 900px) {
+  /* blur behind a changing video is redrawn every frame and causes jitter */
+  .story .meter,
+  .hv-skip,
+  .story .chip,
+  .story .rail .st .lbl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* draw the video directly, not as a separately animated layer */
+  .story video.story-canvas {
+    will-change: auto !important;
+    transform: none !important;
+  }
+}
