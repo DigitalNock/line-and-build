@@ -63,7 +63,21 @@ export default function App() {
       lenis.destroy();
     };
   }, []);
-
+  useEffect(() => {
+    if (typeof Lenis !== "function") return;
+    // phones and tablets use the browser's own scrolling, which is smoother with the pinned hero
+    if (window.matchMedia("(hover: none)").matches) return;
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenisRef.current = lenis;
+    lenis.on("scroll", ScrollTrigger.update);
+    const tick = (t) => lenis.raf(t * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+    return () => {
+      gsap.ticker.remove(tick);
+      lenis.destroy();
+    };
+  }, []);
   useEffect(() => {
     if (lenisRef.current)
       locked ? lenisRef.current.stop() : lenisRef.current.start();
