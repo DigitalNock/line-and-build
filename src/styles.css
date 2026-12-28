@@ -1871,52 +1871,6 @@ video.story-canvas {
   object-position: 50% 50%;
 }
 
-/* tablets and phones */
-@media (max-width: 900px) {
-  .story {
-    height: 100vh;
-    height: 100svh;
-  }
-  .story .panel,
-  .story .panel.right {
-    left: 6vw !important;
-    right: 6vw !important;
-    max-width: none;
-    text-align: left;
-    bottom: calc(29px + env(safe-area-inset-bottom));
-  }
-  .story .panel h1 {
-    font-size: clamp(2.2rem, 9vw, 3.4rem);
-    line-height: 1.05;
-  }
-  .story .panel h2 {
-    font-size: clamp(1.8rem, 7vw, 2.6rem);
-    line-height: 1.1;
-  }
-  .story .panel p {
-    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
-    max-width: 34ch;
-  }
-  .story .scrim {
-    background: linear-gradient(
-      to top,
-      rgba(20, 20, 19, 0.85) 0%,
-      rgba(20, 20, 19, 0.2) 55%,
-      rgba(20, 20, 19, 0.45) 100%
-    ) !important;
-  }
-  .story .meter {
-    left: 6vw;
-    right: 6vw;
-    bottom: calc(22px + env(safe-area-inset-bottom));
-  }
-  .hv-skip {
-    top: 88px;
-    bottom: auto;
-    right: 16px;
-  }
-}
-
 /* phones */
 @media (max-width: 600px) {
   .story .rail {
@@ -2000,41 +1954,10 @@ video.story-canvas {
 .g-card .frame div {
   transform: none !important;
 }
-/* ===== phone hero: no grey wash, no cream band, no heavy crop ===== */
-@media (max-width: 900px) {
-  .story {
-    height: 100vh;
-    height: 100svh;
-    min-height: 100svh;
-    overflow: hidden;
-    background: #1b1a17;
-  }
-  .story .scrim,
-  .story .scrim::before,
-  .story .scrim::after {
-    display: none !important;
-  }
-  .story video.story-canvas {
-    position: absolute !important;
-    inset: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    object-position: 50% 35% !important;
-  }
-}
 
 /* drag-to-compare: vertical swipes scroll the page, horizontal drags compare */
 .lbk-frame {
   touch-action: pan-y;
-}
-/* hero fills the screen as the address bar shows and hides */
-@media (max-width: 900px) {
-  .story {
-    height: 100vh;
-    height: 100dvh;
-    min-height: 100dvh;
-  }
 }
 
 /* phones: stop the scroll-driven video from shaking */
@@ -2053,4 +1976,42 @@ video.story-canvas {
     will-change: auto !important;
     transform: none !important;
   }
+}
+/* ===== hero: final phone rules ===== */
+@media (max-width: 900px) {
+  .story {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: #1b1a17;
+  }
+  .story .scrim,
+  .story .scrim::before,
+  .story .scrim::after {
+    display: none !important;
+  }
+  .story video.story-canvas {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: 50% 35% !important;
+    will-change: auto !important;
+    transform: none !important;
+  }
+  /* blur behind a changing video causes jitter on phones */
+  .story .meter,
+  .hv-skip,
+  .story .chip,
+  .story .rail .st .lbl {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* drag-to-compare: vertical swipes scroll the page, horizontal drags compare */
+.lbk-frame {
+  touch-action: pan-y;
 }
